@@ -418,9 +418,6 @@ export function ErDiagramView(props: { schema: DatabaseSchema | null; onOpenTabl
 						</g>
 					</svg>
 				</Show>
-				<div class="er-legend mono">
-					<span>Drag canvas to pan · Scroll to zoom · Drag card to arrange · Click card to open table</span>
-				</div>
 			</div>
 		</div>
 	)

@@ -95,6 +95,7 @@ export function TableView(props: {
 	const [showSql, setShowSql] = createSignal(false)
 	const [showColPicker, setShowColPicker] = createSignal(false)
 	const [showExport, setShowExport] = createSignal(false)
+	const [showKeys, setShowKeys] = createSignal(false)
 	const [showAddFilter, setShowAddFilter] = createSignal(false)
 	const [searchDraft, setSearchDraft] = createSignal('')
 	const [filterCol, setFilterCol] = createSignal('')
@@ -504,7 +505,11 @@ export function TableView(props: {
 					const td = gridScrollEl?.querySelector<HTMLElement>(`td[data-r="${cur.row}"][data-c="${cur.col}"]`)
 					openCellAction(cur.row, colName, val, td ?? undefined)
 				}
+			} else if (noMods && e.key === '?') {
+				e.preventDefault()
+				setShowKeys((v) => !v)
 			} else if (e.key === 'Escape') {
+				setShowKeys(false)
 				setCellViewer(null)
 				setInspectorRowIdx(null)
 				setShowColPicker(false)
@@ -1396,12 +1401,33 @@ export function TableView(props: {
 					</Show>
 
 					<div style="flex:1" />
-					<span style="font-size:11px;color:var(--ink-muted)">
-						<span class="kbd">Space</span> inspect · <span class="kbd">p</span> profile ·{' '}
-						<span class="kbd">{modKeyLabel('C')}</span> copy · <span class="kbd">{modKeyLabel('C', true)}</span> row TSV
-						· <span class="kbd">{modKeyLabel('↵')}</span> FK · <span class="kbd">f</span> columns ·{' '}
-						<span class="kbd">r</span> refresh
-					</span>
+					<div class="popover-anchor">
+						<button type="button" class="btn sm" title="Keyboard shortcuts (?)" onClick={() => setShowKeys((v) => !v)}>
+							?
+						</button>
+						<Show when={showKeys()}>
+							<div class="popover-menu right keys-menu">
+								<For
+									each={[
+										['Space', 'Inspect row'],
+										['p', 'Profile column'],
+										[modKeyLabel('C'), 'Copy cell'],
+										[modKeyLabel('C', true), 'Copy row as TSV'],
+										[modKeyLabel('↵'), 'Follow foreign key'],
+										['f', 'Columns'],
+										['r', 'Refresh'],
+									]}
+								>
+									{([k, label]) => (
+										<div class="keys-row">
+											<span class="kbd">{k}</span>
+											<span>{label}</span>
+										</div>
+									)}
+								</For>
+							</div>
+						</Show>
+					</div>
 				</div>
 
 				{/* Grid + Inspector split */}
