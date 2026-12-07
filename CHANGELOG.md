@@ -2,6 +2,15 @@
 
 All notable changes to DataDip are documented here.
 
+## [0.5.1] - 2026-12-07
+
+**Cleaner interface and table shortcuts popover**
+
+### Changed
+- **Table shortcuts popover**: moved table keyboard shortcuts out of the always-visible row into a `?` button popover (press `?` to toggle, `Escape` to close).
+- **Less visual clutter**: removed the tagline under "Databases" on the home screen, the permanent pan/zoom hint bar in the ER diagram, the `keyset:id` pagination tag in the table footer, and the "local" tag on local SQLite connection cards (SSH, Turso, D1, and PostgreSQL keep theirs).
+- **Plainer connection and lens wording**: simplified SSH runtime choices, production database and read-only lock descriptions in the connection form, and column lens tooltips.
+
 ## [0.5.0] - 2026-11-27
 
 **Product Analytics Workspace, Smart Value Lenses, SQL Charts, & WebSocket Live Push**

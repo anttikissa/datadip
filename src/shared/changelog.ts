@@ -1,6 +1,6 @@
 // Structured release changelog shared by the in-app What's New modal and version badge.
 
-export const APP_VERSION = '0.5.0'
+export const APP_VERSION = '0.5.1'
 
 export type ChangelogTag = 'new' | 'fix' | 'safety' | 'sql' | 'sqlite' | 'macos'
 
@@ -20,6 +20,34 @@ export interface ChangelogRelease {
 }
 
 export const CHANGELOG: ChangelogRelease[] = [
+	{
+		version: '0.5.1',
+		date: '2026-12-07',
+		headline: 'Cleaner interface and table shortcuts popover',
+		summary:
+			'Removed redundant labels and permanent hint bars across the app, moved table shortcuts into a ? popover, and simplified wording in the connection form and lens tooltips.',
+		items: [
+			{
+				tag: 'fix',
+				title: 'Table shortcuts popover',
+				detail:
+					'Moved table keyboard shortcuts out of the always-visible row into a ? button popover. Press ? to toggle it and Escape to close it.',
+				shortcut: '?',
+			},
+			{
+				tag: 'fix',
+				title: 'Less visual clutter',
+				detail:
+					'Removed the tagline under "Databases" on the home screen, the permanent pan/zoom hint bar in the ER diagram, the pagination tag in the table footer, and the "local" tag on local SQLite connection cards (SSH, Turso, D1, and PostgreSQL keep theirs).',
+			},
+			{
+				tag: 'fix',
+				title: 'Plainer connection and lens wording',
+				detail:
+					'Simplified SSH runtime choices, production database and read-only lock descriptions in the connection form, and column lens tooltips.',
+			},
+		],
+	},
 	{
 		version: '0.5.0',
 		date: '2026-11-27',
