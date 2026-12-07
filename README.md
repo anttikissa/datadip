@@ -59,7 +59,7 @@ Click foreign keys (declared, passively learned, or virtual) to jump between rel
 
 ## Download (macOS Apple Silicon)
 
-Download the signed and Apple-notarized **`DataDip-0.5.0-arm64.dmg`** from [GitHub Releases](https://github.com/anttikissa/datadip/releases/latest) (macOS 13.3+, self-contained, no Bun or Xcode required).
+Download the signed and Apple-notarized **`DataDip-0.5.1-arm64.dmg`** from [GitHub Releases](https://github.com/anttikissa/datadip/releases/latest) (macOS 13.3+, self-contained, no Bun or Xcode required).
 
 1. Open the `.dmg` and drag **DataDip.app** into `/Applications`.
 2. Double-click `.db` / `.sqlite` files in Finder, drop them on the Dock icon, or press `Cmd+O`.
@@ -67,8 +67,8 @@ Download the signed and Apple-notarized **`DataDip-0.5.0-arm64.dmg`** from [GitH
 4. Future updates install in-place via **DataDip -> Check for Updates...** (verified against Apple Developer ID).
 
 ```text
-SHA-256 (DataDip-0.5.0-arm64.dmg):
-ee0dae341fb6081aa1ff3347fb34a250ea04dc6797ff4b0f3d86469b80d7f079
+SHA-256 (DataDip-0.5.1-arm64.dmg):
+f3257a6d96862228dd137ab4bafe44db0235c791386467ec9f08831963da71ae
 ```
 
 ## Install & Run (from source)

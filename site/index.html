@@ -76,14 +76,14 @@
 						</p>
 
 						<div class="hero-ctas">
-							<a class="btn primary lg" href="./downloads/DataDip-0.5.0-arm64.dmg" download>
+							<a class="btn primary lg" href="./downloads/DataDip-0.5.1-arm64.dmg" download>
 								Download for macOS
 							</a>
 							<a class="btn secondary lg" href="#install">Linux &amp; source</a>
 						</div>
 
 						<p class="trust-row">
-							Version 0.5.0 for Apple Silicon, signed and notarized. Free and open source (MIT).
+							Version 0.5.1 for Apple Silicon, signed and notarized. Free and open source (MIT).
 							<a href="#changelog">What&apos;s new</a>
 						</p>
 					</div>
@@ -626,8 +626,56 @@
 					</div>
 
 					<div class="cl-timeline">
-						<!-- v0.5.0 -->
+						<!-- v0.5.1 -->
 						<article class="cl-release latest">
+							<div class="cl-release-head">
+								<div class="cl-ver-group">
+									<span class="cl-ver mono">v0.5.1</span>
+									<span class="cl-date mono">2026-12-07</span>
+								</div>
+								<div class="cl-links">
+									<a href="./downloads/DataDip-0.5.1-arm64.dmg" download>Download DMG</a>
+									<span class="sep">&middot;</span>
+									<a href="https://github.com/anttikissa/datadip/releases/tag/v0.5.1" target="_blank" rel="noreferrer">
+										GitHub Release &nearr;
+									</a>
+								</div>
+							</div>
+							<h3 class="cl-headline">Cleaner interface and table shortcuts popover</h3>
+							<p class="cl-summary">
+								Removed redundant labels and permanent hint bars across the app, moved table shortcuts into a
+								<kbd>?</kbd> popover, and simplified wording in the connection form and lens tooltips.
+							</p>
+							<ul class="cl-list">
+								<li class="cl-item" data-tag="fix">
+									<span class="cl-tag tag-fix mono">FIX</span>
+									<div>
+										<strong>Table shortcuts popover</strong> &mdash; Moved table keyboard shortcuts out of the
+										always-visible row into a <kbd>?</kbd> button popover. Press <kbd>?</kbd> to toggle it and
+										<kbd>Escape</kbd> to close it.
+									</div>
+								</li>
+								<li class="cl-item" data-tag="fix">
+									<span class="cl-tag tag-fix mono">FIX</span>
+									<div>
+										<strong>Less visual clutter</strong> &mdash; Removed the tagline under &quot;Databases&quot; on the
+										home screen, the permanent pan/zoom hint bar in the ER diagram, the pagination tag in the table
+										footer, and the &quot;local&quot; tag on local SQLite connection cards (SSH, Turso, D1, and PostgreSQL
+										keep theirs).
+									</div>
+								</li>
+								<li class="cl-item" data-tag="fix">
+									<span class="cl-tag tag-fix mono">FIX</span>
+									<div>
+										<strong>Plainer connection and lens wording</strong> &mdash; Simplified SSH runtime choices,
+										production database and read-only lock descriptions in the connection form, and column lens tooltips.
+									</div>
+								</li>
+							</ul>
+						</article>
+
+						<!-- v0.5.0 -->
+						<article class="cl-release">
 							<div class="cl-release-head">
 								<div class="cl-ver-group">
 									<span class="cl-ver mono">v0.5.0</span>
@@ -1070,7 +1118,7 @@
 			<section id="install" class="section">
 				<div class="container">
 					<div class="section-head">
-						<h2>Get DataDip v0.5.0</h2>
+						<h2>Get DataDip v0.5.1</h2>
 						<p>Download the standalone macOS app, or build from source on macOS and Linux.</p>
 					</div>
 
@@ -1082,9 +1130,9 @@
 								self-updater, signed with an Apple Developer ID and notarized by Apple. No Bun or Xcode install needed.
 							</p>
 
-							<a class="btn primary lg full" href="./downloads/DataDip-0.5.0-arm64.dmg" download>
+							<a class="btn primary lg full" href="./downloads/DataDip-0.5.1-arm64.dmg" download>
 								<span class="dl-arrow" aria-hidden="true">&#8595;</span>
-								Download DataDip-0.5.0-arm64.dmg (43 MB)
+								Download DataDip-0.5.1-arm64.dmg (43 MB)
 							</a>
 
 							<div class="checksum-box">
@@ -1094,12 +1142,12 @@
 										type="button"
 										class="copy-btn"
 										id="dmg-sha-btn"
-										data-copy="ee0dae341fb6081aa1ff3347fb34a250ea04dc6797ff4b0f3d86469b80d7f079"
+										data-copy="f3257a6d96862228dd137ab4bafe44db0235c791386467ec9f08831963da71ae"
 									>
 										Copy
 									</button>
 								</div>
-								<code class="mono checksum-val" id="dmg-sha-val">ee0dae341fb6081aa1ff3347fb34a250ea04dc6797ff4b0f3d86469b80d7f079</code>
+								<code class="mono checksum-val" id="dmg-sha-val">f3257a6d96862228dd137ab4bafe44db0235c791386467ec9f08831963da71ae</code>
 							</div>
 
 							<p class="install-foot">
@@ -1159,7 +1207,7 @@ datadip stop         # stop background server</code></pre>
 					<img src="./assets/icon-32.png" alt="" width="18" height="18" />
 					<strong>DataDip</strong>
 					<span class="sep">&middot;</span>
-					<span>v0.5.0</span>
+					<span>v0.5.1</span>
 					<span class="sep">&middot;</span>
 					<span>No cookies or analytics</span>
 				</div>
