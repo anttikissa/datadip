@@ -83,9 +83,6 @@ export function HomeView(props: {
 			<div class="home-head">
 				<div>
 					<h1 class="home-title">Databases</h1>
-					<p class="home-sub">
-						SQLite (local, SSH, Turso/libSQL, Cloudflare D1) and PostgreSQL. Every database opens Read-Only by default.
-					</p>
 				</div>
 				<div class="home-actions">
 					<button type="button" class="btn" onClick={() => props.onOpenDiscover()}>
@@ -128,24 +125,26 @@ export function HomeView(props: {
 												PROD
 											</span>
 										</Show>
-										<span class={['tag', { ssh: conn.location === 'ssh' }]}>
-											{conn.location === 'ssh' || conn.location === 'turso' || conn.location === 'd1' ? (
-												<IconServer />
-											) : (
-												<IconDisk />
-											)}
-											{conn.location === 'ssh'
-												? conn.sshResolvedRuntime
-													? `${conn.sshHost} · ${conn.sshResolvedRuntime}`
-													: conn.sshHost
-												: conn.location === 'turso'
-													? 'turso'
-													: conn.location === 'd1'
-														? 'cloudflare d1'
-														: conn.driver === 'postgres'
-															? 'direct'
-															: 'local'}
-										</span>
+										<Show when={conn.location !== 'local' || conn.driver === 'postgres'}>
+											<span class={['tag', { ssh: conn.location === 'ssh' }]}>
+												{conn.location === 'ssh' || conn.location === 'turso' || conn.location === 'd1' ? (
+													<IconServer />
+												) : (
+													<IconDisk />
+												)}
+												{conn.location === 'ssh'
+													? conn.sshResolvedRuntime
+														? `${conn.sshHost} · ${conn.sshResolvedRuntime}`
+														: conn.sshHost
+													: conn.location === 'turso'
+														? 'turso'
+														: conn.location === 'd1'
+															? 'cloudflare d1'
+															: conn.driver === 'postgres'
+																? 'direct'
+																: 'local'}
+											</span>
+										</Show>
 									</button>
 									<div class="active-row-actions">
 										<Show when={conn.orphaned}>
@@ -283,24 +282,26 @@ export function HomeView(props: {
 														<Show when={conn.driver === 'postgres'}>
 															<span class="tag">PG</span>
 														</Show>
-														<span class={['tag', { ssh: conn.location === 'ssh' }]}>
-															{conn.location === 'ssh' || conn.location === 'turso' || conn.location === 'd1' ? (
-																<IconServer />
-															) : (
-																<IconDisk />
-															)}
-															{conn.location === 'ssh'
-																? conn.sshResolvedRuntime
-																	? `${conn.sshHost} · ${conn.sshResolvedRuntime}`
-																	: conn.sshHost
-																: conn.location === 'turso'
-																	? 'turso'
-																	: conn.location === 'd1'
-																		? 'd1'
-																		: conn.driver === 'postgres'
-																			? 'direct'
-																			: 'local'}
-														</span>
+														<Show when={conn.location !== 'local' || conn.driver === 'postgres'}>
+															<span class={['tag', { ssh: conn.location === 'ssh' }]}>
+																{conn.location === 'ssh' || conn.location === 'turso' || conn.location === 'd1' ? (
+																	<IconServer />
+																) : (
+																	<IconDisk />
+																)}
+																{conn.location === 'ssh'
+																	? conn.sshResolvedRuntime
+																		? `${conn.sshHost} · ${conn.sshResolvedRuntime}`
+																		: conn.sshHost
+																	: conn.location === 'turso'
+																		? 'turso'
+																		: conn.location === 'd1'
+																			? 'd1'
+																			: conn.driver === 'postgres'
+																				? 'direct'
+																				: 'local'}
+															</span>
+														</Show>
 													</div>
 												</div>
 

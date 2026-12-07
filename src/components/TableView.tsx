@@ -1466,7 +1466,7 @@ export function TableView(props: {
 																				<button
 																					type="button"
 																					class={['th-lens-pill', { active: l().mode !== 'raw' }]}
-																					title={`Smart Lens: ${meta().label} (${l().mode}) — click to switch display or format`}
+																					title={`Lens: ${meta().label} (${l().mode}). Click to change display or format.`}
 																					onClick={(e) => {
 																						e.stopPropagation()
 																						const rect = e.currentTarget.getBoundingClientRect()
@@ -1487,7 +1487,7 @@ export function TableView(props: {
 																		<button
 																			type="button"
 																			class="th-profile-btn"
-																			title={`Configure Smart Lens (timestamp / ID decoder) for ${colName}`}
+																			title={`Configure lens for ${colName} (timestamps and IDs)`}
 																			aria-label={`Configure lens for ${colName}`}
 																			onClick={(e) => {
 																				e.stopPropagation()
@@ -1757,7 +1757,6 @@ export function TableView(props: {
 										: '')}
 						</span>
 						<Show when={data()}>{(res) => <span>{res().durationMs} ms</span>}</Show>
-						<Show when={data()?.keysetColumn}>{(kc) => <span class="tag">keyset:{kc()}</span>}</Show>
 						<button type="button" class="btn sm" onClick={() => setShowSql((v) => !v)}>
 							{showSql() ? 'Hide SQL' : 'SQL'}
 						</button>

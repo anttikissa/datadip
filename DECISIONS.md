@@ -231,6 +231,12 @@ obvious.
   calls so a stuck or stopped local server fails fast and displays an
   immediate alert banner (`role="alert"`) while auto-reconnecting (and
   nudging `DataDip.app` via `ensureServer`).
+- Tags and badges mark only non-default states (production, orphaned,
+  SSH or remote location); a plain local SQLite file shows no location
+  tag. Animated dots appear only while work is running or the server is
+  offline. UI copy describes the user's task, never internals such as
+  pagination strategy or runtime details, and the home screen has no
+  tagline.
 
 ## Local Data
 

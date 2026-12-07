@@ -728,11 +728,6 @@ textarea {
 	font-weight: 650;
 	letter-spacing: -0.03em;
 }
-.home-sub {
-	margin: 4px 0 0;
-	color: var(--ink-secondary);
-	font-size: 13px;
-}
 
 .home-actions {
 	display: flex;

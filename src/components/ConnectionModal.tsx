@@ -459,13 +459,13 @@ export function ConnectionModal(props: {
 									value={sshRuntime()}
 									onChange={(e) => setSshRuntime(e.currentTarget.value as SshRuntimePreference)}
 								>
-									<option value="auto">Auto-detect (Bun → Python 3 → sqlite3 CLI)</option>
-									<option value="bun">Bun (parallel workers + cancel)</option>
-									<option value="python3">Python 3 (stdlib sqlite3, parallel + cancel)</option>
-									<option value="sqlite3">sqlite3 CLI (minimal containers, &gt;= 3.33)</option>
+									<option value="auto">Auto-detect (Bun, Python 3, or sqlite3)</option>
+									<option value="bun">Bun</option>
+									<option value="python3">Python 3</option>
+									<option value="sqlite3">sqlite3 command-line tool (3.33 or later)</option>
 								</select>
 								<div style="font-size:11.5px;color:var(--ink-muted);margin-top:4px">
-									All three run over one persistent SSH pipe without writing files to the remote host.
+									Runs over SSH without writing files to the remote host.
 								</div>
 							</div>
 						</Show>
@@ -626,11 +626,11 @@ export function ConnectionModal(props: {
 						<div>
 							<div style="font-weight:600;display:flex;align-items:center;gap:6px">
 								<IconAlert />
-								This is a Production database
+								Production database
 							</div>
 							<div style="font-size:12px;color:var(--ink-secondary);margin-top:2px">
-								Displays a persistent crimson banner, requires typing the DB name to unlock writes, and auto-relocks
-								Read-Write after 10 minutes idle or when switching DBs.
+								Shows a red banner, requires typing the database name to edit, and locks editing again after 10 minutes
+								idle or when you switch databases.
 							</div>
 						</div>
 					</label>
@@ -644,11 +644,10 @@ export function ConnectionModal(props: {
 						<div>
 							<div style="font-weight:600;display:flex;align-items:center;gap:6px">
 								<IconLock />
-								Lock permanently Read-Only
+								Lock permanently read-only
 							</div>
 							<div style="font-size:12px;color:var(--ink-secondary);margin-top:2px">
-								Hides Write controls completely and blocks Read-Write arming on the server (ideal for prod read
-								replicas).
+								Hides editing controls and prevents writes to this connection. Useful for read replicas.
 							</div>
 						</div>
 					</label>

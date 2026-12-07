@@ -975,7 +975,7 @@ export function ConsoleView(props: {
 																						type="button"
 																						class="th-badge lens"
 																						style="margin-left:5px;cursor:pointer"
-																						title={`Smart Lens: ${LENS_FORMAT_META[l().format as LensFormat].label} (click to configure or disable)`}
+																						title={`Lens: ${LENS_FORMAT_META[l().format as LensFormat].label}. Click to change or turn off.`}
 																						onClick={(e) => {
 																							e.stopPropagation()
 																							const rect = e.currentTarget.getBoundingClientRect()
