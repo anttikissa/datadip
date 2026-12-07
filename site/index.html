@@ -3,15 +3,15 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>DataDip v0.5.0 — Browse, edit, &amp; analyze SQLite &amp; PostgreSQL like the web</title>
+		<title>DataDip &mdash; Browse, edit, and analyze SQLite and PostgreSQL</title>
 		<meta
 			name="description"
-			content="DataDip v0.5.0: fast, keyboard-first SQLite (local, SSH Bun/Python/sqlite3, Turso, Cloudflare D1) and PostgreSQL browser, built-in Product Analytics (Trends, Funnels, Retention, People), Smart Value Lenses, staged inline editor, passive FK learner, ER diagram, and SQL console with Charts. Read-only by default, native macOS app, no Electron, MIT open source."
+			content="Keyboard-first SQLite and PostgreSQL browser for macOS and Linux. Follow foreign keys like links, search by ID, preview edits as SQL, run queries, and view product analytics. Read-only by default. MIT license."
 		/>
-		<meta property="og:title" content="DataDip v0.5.0 — Browse, edit, &amp; analyze SQLite &amp; PostgreSQL like the web" />
+		<meta property="og:title" content="DataDip &mdash; Browse, edit, and analyze SQLite and PostgreSQL" />
 		<meta
 			property="og:description"
-			content="New in v0.5.0: Product Analytics workspace (Trends, Funnels, Cohort Retention, People), Smart Value Lenses for epochs &amp; time-bearing IDs, SQL Console Charts with SVG export, and WebSocket live push. Signed macOS app, MIT open source."
+			content="Keyboard-first SQLite and PostgreSQL browser for macOS and Linux. Follow foreign keys like links, search by ID, preview edits as SQL, run queries, and view product analytics. Read-only by default."
 		/>
 		<meta property="og:type" content="website" />
 		<meta property="og:image" content="./assets/shot-analytics-trends-dark.png" />
@@ -36,22 +36,16 @@
 	<body>
 		<header class="nav">
 			<div class="container nav-inner">
-				<div class="brand-wrap">
-					<a class="brand" href="#top" aria-label="DataDip home">
-						<img src="./assets/icon-192.png" alt="" width="24" height="24" class="brand-icon" />
-						<span class="brand-name">DataDip</span>
-					</a>
-					<a class="version-pill" href="#changelog" title="View v0.5.0 changelog">v0.5.0</a>
-				</div>
+				<a class="brand" href="#top" aria-label="DataDip home">
+					<img src="./assets/icon-192.png" alt="" width="24" height="24" class="brand-icon" />
+					<span class="brand-name">DataDip</span>
+				</a>
 
 				<nav class="nav-links" aria-label="Primary">
-					<a href="#analytics">Analytics</a>
-					<a href="#fk-learning">FK Learning</a>
 					<a href="#features">Features</a>
 					<a href="#compare">Compare</a>
 					<a href="#security">Security</a>
 					<a href="#changelog">Changelog</a>
-					<a href="#install">Install</a>
 					<a href="https://github.com/anttikissa/datadip" target="_blank" rel="noreferrer">GitHub</a>
 				</nav>
 
@@ -66,54 +60,34 @@
 						<span class="theme-icon-sun" aria-hidden="true">&#9788;</span>
 						<span class="theme-icon-moon" aria-hidden="true">&#9790;</span>
 					</button>
-					<a class="btn primary sm" href="./downloads/DataDip-0.5.0-arm64.dmg" download>Download DMG</a>
+					<a class="btn primary sm" href="#install">Download</a>
 				</div>
 			</div>
 		</header>
 
 		<main id="top">
-			<!-- Hero -->
 			<section class="hero">
 				<div class="container">
 					<div class="hero-copy">
-						<a class="release-banner" href="#changelog">
-							<span class="release-pill mono">v0.5.0</span>
-							<span class="release-text">
-								Product Analytics (Trends, Funnels, Retention, People), Smart Value Lenses, SQL Charts, &amp; WebSocket Live Push
-							</span>
-							<span class="release-arrow" aria-hidden="true">&rarr;</span>
-						</a>
-
-						<h1>Browse, edit, &amp; analyze<br />databases like the web.</h1>
+						<h1>Browse, edit, and analyze databases like the web.</h1>
 						<p class="lead">
-							A fast, keyboard-first <strong>SQLite &amp; PostgreSQL</strong> browser, built-in
-							<strong>Product Analytics</strong> workspace, Smart Value Lenses, staged inline table editor, passive
-							foreign-key learner, visual ER diagram, and parallel SQL console with Charts &mdash; for local files, SSH
-							servers, Turso, and Cloudflare D1. Read-only by default.
+							A keyboard-first browser for SQLite and PostgreSQL. Click foreign keys like links, paste an ID to find its
+							row, and review the exact SQL before saving changes. Read-only by default.
 						</p>
 
 						<div class="hero-ctas">
 							<a class="btn primary lg" href="./downloads/DataDip-0.5.0-arm64.dmg" download>
-								<span class="dl-arrow" aria-hidden="true">&#8595;</span>
-								Download v0.5.0 for macOS (Apple Silicon)
+								Download for macOS
 							</a>
-							<a class="btn secondary lg" href="#install">Build from Source / Linux</a>
+							<a class="btn secondary lg" href="#install">Linux &amp; source</a>
 						</div>
 
-						<div class="trust-row">
-							<span>Apple Signed &amp; Notarized DMG (43 MB)</span>
-							<span class="sep">&middot;</span>
-							<span>Native WKWebView (No Electron)</span>
-							<span class="sep">&middot;</span>
-							<span>Read-only by default</span>
-							<span class="sep">&middot;</span>
-							<a href="#security">Security Model</a>
-							<span class="sep">&middot;</span>
-							<span>MIT Open Source</span>
-						</div>
+						<p class="trust-row">
+							Version 0.5.0 for Apple Silicon, signed and notarized. Free and open source (MIT).
+							<a href="#changelog">What&apos;s new</a>
+						</p>
 					</div>
 
-					<!-- Interactive Media Showcase -->
 					<div class="stage-wrap">
 						<div class="mac-window">
 							<div class="mac-chrome">
@@ -122,12 +96,10 @@
 									<span class="tl yellow"></span>
 									<span class="tl green"></span>
 								</div>
-								<div class="mac-title mono" id="stage-title">
-									NEW v0.5.0 · Product Analytics — Multi-series Trends, route normalization, admin/test exclusions, &amp; SVG export
-								</div>
+								<div class="mac-title" id="stage-title">Foreign keys, ID search, SQL console, and production safety</div>
 								<div class="mac-chrome-actions">
-									<button type="button" class="chip-btn" id="video-toggle" aria-label="Pause demo video" hidden>Pause</button>
-									<button type="button" class="chip-btn" id="zoom-btn">Zoom</button>
+									<button type="button" class="chip-btn" id="video-toggle" aria-label="Pause demo video">Pause</button>
+									<button type="button" class="chip-btn" id="zoom-btn" hidden>Zoom</button>
 								</div>
 							</div>
 
@@ -135,19 +107,14 @@
 								<video
 									id="hero-video"
 									class="stage-media"
-									src="./assets/fk-learning-demo.mp4"
-									poster="./assets/shot-fk-learning-dark.png"
+									src="./assets/datadip-demo.mp4"
+									poster="./assets/shot-browser-dark.png"
+									autoplay
 									loop
 									muted
 									playsinline
-									hidden
 								></video>
-								<img
-									id="hero-image"
-									class="stage-media"
-									src="./assets/shot-analytics-trends-dark.png"
-									alt="DataDip v0.5.0 Product Analytics Trends workspace with multi-series chart, KPI cards, normalized routes, and SVG export"
-								/>
+								<img id="hero-image" class="stage-media" alt="" hidden />
 							</div>
 						</div>
 
@@ -157,44 +124,12 @@
 								class="stage-tab active"
 								role="tab"
 								aria-selected="true"
-								data-kind="image"
-								data-src="./assets/shot-analytics-trends-dark.png"
-								data-title="NEW v0.5.0 · Product Analytics — Multi-series Trends, route normalization, admin/test exclusions, &amp; SVG export"
+								data-kind="video"
+								data-src="./assets/datadip-demo.mp4"
+								data-poster="./assets/shot-browser-dark.png"
+								data-title="Foreign keys, ID search, SQL console, and production safety"
 							>
-								<span class="new-dot"></span> Analytics Trends
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-analytics-funnel-dark.png"
-								data-title="NEW v0.5.0 · Conversion Funnels — Visitor-to-user identity stitching, usernames, median step times, &amp; drop-off inspect"
-							>
-								<span class="new-dot"></span> Funnels
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-analytics-retention-dark.png"
-								data-title="NEW v0.5.0 · Cohort Retention — Weighted average curve + daily/weekly cohort heatmap straight from SQL"
-							>
-								<span class="new-dot"></span> Retention
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-lenses-dark.png"
-								data-title="NEW v0.5.0 · Smart Value Lenses — Auto-decode Unix epochs, Apple CoreData, UUIDv7, Crockford tid, &amp; Snowflakes"
-							>
-								<span class="new-dot"></span> Smart Lenses
+								Walkthrough
 							</button>
 							<button
 								type="button"
@@ -204,76 +139,9 @@
 								data-kind="video"
 								data-src="./assets/fk-learning-demo.mp4"
 								data-poster="./assets/shot-fk-learning-dark.png"
-								data-title="v0.4.0 · Passive FK Learning — Zero declared FKs, 0 upfront scans, ~1ms PK proof"
+								data-title="Links learned without declared foreign keys"
 							>
-								<span class="live-pip"></span> FK Learning Demo
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="video"
-								data-src="./assets/datadip-demo.mp4"
-								data-poster="./assets/shot-browser-dark.png"
-								data-title="DataDip — Core Walkthrough (FK jump, Cmd+K, SQL Console, Prod Safety)"
-							>
-								<span class="live-pip"></span> Core Walkthrough
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-fk-learning-dark.png"
-								data-title="v0.4.0 · Learned Foreign Keys &amp; Hover Peek — ticket, sender, &amp; reply_to discovered automatically"
-							>
-								Learned FKs
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-fk-er-dark.png"
-								data-title="v0.4.0 · Zero-FK ER Diagram — 10 relationships recovered passively while polymorphic &amp; int columns stay unlinked"
-							>
-								Zero-FK ER Graph
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-er-diagram-dark.png"
-								data-title="Interactive Schema / ER Diagram — Pure SVG, pan/zoom, draggable cards, click to browse"
-							>
-								ER Diagram
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-profile-dark.png"
-								data-title="One-Key Column Profiling (p) — Null %, distinct, min/max, clickable top-value filters"
-							>
-								Column Profile
-							</button>
-							<button
-								type="button"
-								class="stage-tab"
-								role="tab"
-								aria-selected="false"
-								data-kind="image"
-								data-src="./assets/shot-workspaces-dark.png"
-								data-title="Client Workspaces — Grouped folders, color accents, #tags, and Locked RO badges"
-							>
-								Workspaces
+								Learned links
 							</button>
 							<button
 								type="button"
@@ -282,9 +150,9 @@
 								aria-selected="false"
 								data-kind="image"
 								data-src="./assets/shot-console-dark.png"
-								data-title="SQL Console — Parallel worker execution, clickable FK pills, Result Charts, &amp; cross-DB history"
+								data-title="SQL console with clickable foreign keys"
 							>
-								SQL Console
+								SQL console
 							</button>
 							<button
 								type="button"
@@ -293,9 +161,9 @@
 								aria-selected="false"
 								data-kind="image"
 								data-src="./assets/shot-prod-safety.png"
-								data-title="Production Safety — Crimson top bar, target-bound DB-name confirm, staged SQL preview"
+								data-title="Staged edits with exact SQL before commit"
 							>
-								Prod Safety
+								Safe editing
 							</button>
 							<button
 								type="button"
@@ -303,730 +171,56 @@
 								role="tab"
 								aria-selected="false"
 								data-kind="image"
-								data-src="./assets/shot-omnibar-dark.png"
-								data-title="Omnibar (Cmd+K) — Paste any ID to search PKs and FKs across every table"
+								data-src="./assets/shot-analytics-trends-dark.png"
+								data-title="Event trends from an existing table"
 							>
-								Find ID (&#8984;K)
+								Analytics
 							</button>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<!-- Supported Engines Strip -->
 			<section class="engines-strip">
 				<div class="container engines-grid">
 					<div class="engine-item">
-						<div class="engine-head">
-							<span class="badge ok">Ready</span>
-							<strong>SQLite (Local &amp; Serverless)</strong>
-						</div>
-						<p>
-							Local files (<code>bun:sqlite</code>, live <code>-wal</code> refresh, Finder double-click), plus native
-							zero-dependency <strong>Turso / libSQL</strong> (Hrana HTTP) and <strong>Cloudflare D1</strong>.
-						</p>
+						<strong>SQLite files</strong>
+						<p>Local files refresh automatically as other programs write to them. Also connects to Turso and Cloudflare D1.</p>
 					</div>
 					<div class="engine-item">
-						<div class="engine-head">
-							<span class="badge ok">Ready</span>
-							<strong>SQLite over SSH</strong>
-						</div>
-						<p>
-							One persistent multiplexed SSH pipe auto-detecting remote <code>bun</code>, <code>python3</code>
-							(stdlib <code>sqlite3</code>), or <code>sqlite3</code> CLI &mdash; zero remote files, in-app
-							<code>SSH_ASKPASS</code>.
-						</p>
+						<strong>SQLite over SSH</strong>
+						<p>Uses Bun, Python, or sqlite3 already on the server. Writes no files to the remote host.</p>
 					</div>
 					<div class="engine-item">
-						<div class="engine-head">
-							<span class="badge ok">Ready</span>
-							<strong>PostgreSQL (Direct TLS)</strong>
-						</div>
-						<p>
-							Built-in <code>Bun.SQL</code>, paste any <code>DATABASE_URL</code> (Supabase, Neon, RDS), auto-TLS
-							(<code>sslmode=prefer</code>), <code>BEGIN READ ONLY</code>, real <code>CancelRequest</code>.
-						</p>
+						<strong>PostgreSQL</strong>
+						<p>Paste a connection URL from Supabase, Neon, RDS, or your own server. Uses TLS when the server supports it.</p>
 					</div>
 					<div class="engine-item">
-						<div class="engine-head">
-							<span class="badge ok">Ready</span>
-							<strong>PostgreSQL over SSH</strong>
-						</div>
-						<p>
-							Local OpenSSH port forwarding (<code>ssh -N -L</code>) with a built-in <code>~/.ssh/config</code> alias
-							picker &amp; <code>ProxyJump</code>. Zero remote software needed.
-						</p>
+						<strong>PostgreSQL over SSH</strong>
+						<p>Standard SSH port forwarding using hosts from your SSH config. Nothing to install on the server.</p>
 					</div>
 				</div>
 			</section>
 
-			<!-- NEW IN v0.5.0: Product Analytics & Smart Value Lenses -->
-			<section id="analytics" class="section">
-				<div class="container">
-					<div class="section-head">
-						<span class="badge accent" style="margin-bottom:10px">NEW IN v0.5.0 &middot; PRODUCT ANALYTICS &amp; SMART LENSES</span>
-						<h2>Amplitude-grade analytics straight<br />from your SQLite &amp; Postgres tables.</h2>
-						<p>
-							No ETL pipelines, no SaaS tracking SDK, no separate dashboard server. Point DataDip at any event, order,
-							or audit table to chart Trends, Conversion Funnels, Cohort Retention, and People timelines in real time —
-							with human-readable Smart Value Lenses across every grid.
-						</p>
-					</div>
-
-					<div class="release-grid">
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-analytics-trends-dark.png"
-									alt="DataDip v0.5.0 Product Analytics Trends with multi-series chart, KPI cards, route normalization, and SVG export"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge accent">TRENDS</span>
-									<h3>Auto-detected Trends, Routes, &amp; Drill-Down</h3>
-								</div>
-								<p>
-									Detects timestamp (<code>ms</code>, <code>s</code>, <code>&mu;s</code>, Apple CoreData
-									<code>cocoa_s</code>, ISO/<code>timestamptz</code>), event, actor, and status columns automatically.
-									Normalizes dynamic URLs (<code>/api/projects/:id</code>), excludes admins &amp; test accounts by
-									default, clicks any bucket straight to matching rows, and exports standalone <code>.svg</code>.
-								</p>
-							</div>
-						</article>
-
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-analytics-funnel-dark.png"
-									alt="DataDip v0.5.0 Conversion Funnel with visitor-to-user identity stitching, usernames, and drop-off inspection"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge accent">FUNNELS</span>
-									<h3>Identity-Stitched Conversion Funnels</h3>
-								</div>
-								<p>
-									Stitches anonymous <code>visitor_id</code> sessions to signed-in <code>user_id</code> accounts,
-									resolves real usernames via linked user FKs, computes median step duration and conversion rates,
-									pushes SQL pre-filters even when URL normalization is on, and inspects any drop-off person in one click.
-								</p>
-							</div>
-						</article>
-
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-analytics-retention-dark.png"
-									alt="DataDip v0.5.0 Cohort Retention matrix and weighted average retention curve"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge accent">RETENTION + PEOPLE</span>
-									<h3>Cohort Heatmaps &amp; Session Timelines</h3>
-								</div>
-								<p>
-									Daily (<code>D0&ndash;D14</code>) and weekly (<code>W0&ndash;W8</code>) retention heatmaps with a
-									weighted average curve, searchable <strong>People</strong> session timelines, <strong>Saved Charts</strong>,
-									and honest 120k-row truncation warnings whenever a large table window is capped.
-								</p>
-							</div>
-						</article>
-
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-lenses-dark.png"
-									alt="DataDip v0.5.0 Smart Value Lenses decoding Unix epochs, UUIDv7, and Crockford tid with per-column lens popover"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge ok">SMART LENSES</span>
-									<h3>Decode Epochs, CoreData, &amp; Time-Bearing IDs</h3>
-								</div>
-								<p>
-									Auto-detects Unix <code>s</code>/<code>ms</code>/<code>&mu;s</code>/<code>ns</code>, Apple CoreData
-									<code>cocoa_s</code>, Crockford <code>tid</code>, UUIDv7/v1, ULID, KSUID, ObjectId, and Twitter/Discord
-									Snowflakes in Table grids, SQL results, and Row Inspector — with persisted per-column
-									<code>UTC</code> / <code>Local</code> / <code>Relative</code> / <code>Raw</code> controls.
-								</p>
-							</div>
-						</article>
-					</div>
-
-					<div class="more-v02">
-						<div class="more-v02-title mono">ALSO SHIPPED IN v0.5.0</div>
-						<div class="more-v02-grid">
-							<div class="mini-feat">
-								<strong>SQL Console Result Charts &amp; Auto-Pivot</strong>
-								<span>Toggle any SQL result between <strong>Table</strong> and <strong>Chart</strong> — auto-pivots grouped long-format queries (including Analytics&apos; <strong>SQL</strong> export) into multi-series SVG charts.</span>
-							</div>
-							<div class="mini-feat">
-								<strong>Shareable Analytics URLs &amp; UTC/Local Toggle</strong>
-								<span>Encodes range, interval, metric, breakdown, chart type, and selected actor in the URL for reloads and teammate links, with a persisted <strong>UTC / Local</strong> toggle.</span>
-							</div>
-							<div class="mini-feat">
-								<strong>WebSocket Live Push (<code>/api/ws</code>)</strong>
-								<span>Replaces per-tab persistent SSE streams to eliminate the HTTP/1.1 6-tab localhost browser deadlock, with active ping/pong watchdogs and instant offline alerts.</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Interactive Passive FK Learning Tour -->
-			<section id="fk-learning" class="section alt-bg">
-				<div class="container">
-					<div class="section-head">
-						<span class="badge accent" style="margin-bottom:10px">PASSIVE FK LEARNING &middot; v0.4.0</span>
-						<h2>Zero declared foreign keys?<br />DataDip learns them as you browse.</h2>
-						<p>
-							Most real-world schemas omit <code>FOREIGN KEY</code> constraints and name columns <code>sender</code>,
-							<code>assignee</code>, or <code>reply_to</code>. DataDip fingerprints typed IDs (<code>u&hellip;</code>,
-							<code>usr_&hellip;</code>) and UUIDs passively from rows already on screen, proves candidates in ~1 ms
-							via primary-key index lookups, and never scans your database on connect.
-						</p>
-					</div>
-
-					<div class="fk-tour" id="fk-tour">
-						<div class="fk-tour-bar">
-							<div class="fk-tour-steps" role="tablist" aria-label="How Passive FK Learning works">
-								<button type="button" class="fk-step-btn active" role="tab" aria-selected="true" data-step="0">
-									<span class="fk-step-num mono">01</span>
-									<span class="fk-step-label">Connect <small class="mono">0 scans</small></span>
-								</button>
-								<button type="button" class="fk-step-btn" role="tab" aria-selected="false" data-step="1">
-									<span class="fk-step-num mono">02</span>
-									<span class="fk-step-label">Fingerprint <small class="mono">0 queries</small></span>
-								</button>
-								<button type="button" class="fk-step-btn" role="tab" aria-selected="false" data-step="2">
-									<span class="fk-step-num mono">03</span>
-									<span class="fk-step-label">PK Proof <small class="mono">~1 ms</small></span>
-								</button>
-								<button type="button" class="fk-step-btn" role="tab" aria-selected="false" data-step="3">
-									<span class="fk-step-num mono">04</span>
-									<span class="fk-step-label">Graph &amp; Guards</span>
-								</button>
-							</div>
-							<div class="fk-tour-controls">
-								<button type="button" class="chip-btn" id="fk-tour-prev" aria-label="Previous step">&larr; Prev</button>
-								<button type="button" class="chip-btn" id="fk-tour-next" aria-label="Next step">Next &rarr;</button>
-								<button type="button" class="chip-btn" id="fk-tour-auto" aria-pressed="false">Auto-tour</button>
-							</div>
-						</div>
-
-						<!-- Step 1: Connect (0 upfront scans) -->
-						<div class="fk-tour-panel" data-step-panel="0">
-							<div class="fk-tour-grid">
-								<div class="fk-tour-explain">
-									<div class="fk-kicker mono">STEP 01 &middot; ZERO UPFRONT COST</div>
-									<h3>Connect to a schema with zero <code>FOREIGN KEY</code> clauses</h3>
-									<p>
-										Opening a database never runs background table scans or reads every ID across every table. When
-										you first open <code>acme-support.db</code>, DataDip reads only schema metadata: 5 tables, 0
-										declared constraints, instant startup.
-									</p>
-									<ul class="check-list">
-										<li>Columns like <code>sender</code>, <code>ticket</code>, and <code>reply_to</code> have no <code>_id</code> suffix or DDL constraint</li>
-										<li>Zero extra SQL queries executed on connect</li>
-										<li>Order-independent: browsing <code>messages</code> before <code>users</code> still learns retroactively later</li>
-									</ul>
-								</div>
-								<div class="fk-sim-card">
-									<div class="fk-sim-head mono">
-										<span>schema.sql</span>
-										<span class="fk-pill muted">0 declared FKs &middot; 0 scans</span>
-									</div>
-									<pre class="fk-code"><code><span class="tok-kw">CREATE TABLE</span> users (
-  id <span class="tok-ty">TEXT PRIMARY KEY</span>,   <span class="tok-cm">-- u8k2m9p4x1</span>
-  name <span class="tok-ty">TEXT</span>, email <span class="tok-ty">TEXT</span>, org <span class="tok-ty">TEXT</span>
-);
-
-<span class="tok-kw">CREATE TABLE</span> messages (
-  id <span class="tok-ty">TEXT PRIMARY KEY</span>,   <span class="tok-cm">-- UUIDv4</span>
-  ticket   <span class="tok-ty">TEXT</span>,         <span class="tok-cm">-- no FOREIGN KEY</span>
-  sender   <span class="tok-ty">TEXT</span>,         <span class="tok-cm">-- no _id suffix!</span>
-  reply_to <span class="tok-ty">TEXT</span>          <span class="tok-cm">-- self-ref UUID</span>
-);</code></pre>
-								</div>
-							</div>
-						</div>
-
-						<!-- Step 2: Passive Fingerprinting -->
-						<div class="fk-tour-panel" data-step-panel="1" hidden>
-							<div class="fk-tour-grid">
-								<div class="fk-tour-explain">
-									<div class="fk-kicker mono">STEP 02 &middot; PASSIVE IN-MEMORY LEARNER</div>
-									<h3>Fingerprint ID shapes from rows you already loaded</h3>
-									<p>
-										As you browse <code>users</code> or <code>tickets</code>, DataDip inspects the already-fetched
-										page in memory (0 extra queries) and persists compact column signatures in <code>state.db</code>.
-									</p>
-									<ul class="check-list">
-										<li><strong>Delimiterless typed IDs (<code>u*</code>)</strong>: splits fixed alpha prefix where the next character has high Shannon entropy (<code>H &ge; 2.2 bits</code>)</li>
-										<li><strong>ULID / UUIDv7 trap defeated</strong>: universal UUID/ULID detectors run first so shared timestamp prefixes (<code>01J&hellip;</code>) never create false prefixes</li>
-										<li><strong>Plain integers excluded</strong>: sequential ints, dates, emails, and enums are never guessed</li>
-									</ul>
-								</div>
-								<div class="fk-sim-card">
-									<div class="fk-sim-head mono">
-										<span>In-memory column fingerprints</span>
-										<span class="fk-pill ok">0 extra queries</span>
-									</div>
-									<div class="fk-sig-list mono">
-										<div class="fk-sig-row">
-											<span class="fk-sig-col">users.id</span>
-											<span class="fk-sig-sample"><mark>u</mark>nk5kzc30k</span>
-											<span class="fk-pill accent">typed-nodelim &middot; u* &middot; H=4.6b</span>
-										</div>
-										<div class="fk-sig-row">
-											<span class="fk-sig-col">tickets.id</span>
-											<span class="fk-sig-sample"><mark>tck_</mark>kzx72dgg</span>
-											<span class="fk-pill accent">typed-delim &middot; tck_*</span>
-										</div>
-										<div class="fk-sig-row">
-											<span class="fk-sig-col">messages.id</span>
-											<span class="fk-sig-sample">0b385a9a-b017-4906&hellip;</span>
-											<span class="fk-pill accent">uuid (122-bit)</span>
-										</div>
-										<div class="fk-sig-row">
-											<span class="fk-sig-col">organizations.id</span>
-											<span class="fk-sig-sample"><mark>o</mark>vbh1678a1</span>
-											<span class="fk-pill accent">typed-nodelim &middot; o* &middot; H=4.4b</span>
-										</div>
-										<div class="fk-sig-row muted">
-											<span class="fk-sig-col">audit_log.seq_no</span>
-											<span class="fk-sig-sample">1, 2, 3, 4&hellip;</span>
-											<span class="fk-pill muted">skipped &middot; plain int</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<!-- Step 3: ~1ms PK-Index Proof -->
-						<div class="fk-tour-panel" data-step-panel="2" hidden>
-							<div class="fk-tour-grid">
-								<div class="fk-tour-explain">
-									<div class="fk-kicker mono">STEP 03 &middot; O(k log N) B-TREE VERIFICATION</div>
-									<h3>Format is a hypothesis. A ~1 ms PK lookup proves it.</h3>
-									<p>
-										When you open <code>messages</code>, DataDip spots <code>sender</code> matching <code>u*</code>,
-										<code>ticket</code> matching <code>tck_*</code>, and <code>reply_to</code> holding UUIDs. After
-										the page renders, it fires <strong>one</strong> batched PK-index lookup using &le;12 sampled
-										values — ~1 ms even on 100M-row tables.
-									</p>
-									<ul class="check-list">
-										<li>Single <code>READ ONLY</code> batched probe with strict 1.5 s timeout on PostgreSQL</li>
-										<li>Requires &ge;75% inclusion (tolerates soft-deleted orphans) and a unique winning target</li>
-										<li>Streams <code>schema-changed</code> over SSE so clickable FK pills light up live with provenance</li>
-									</ul>
-								</div>
-								<div class="fk-sim-card">
-									<div class="fk-sim-head mono">
-										<span>Background PK probe &rarr; SSE push</span>
-										<span class="fk-pill ok">0.9 ms &middot; 12/12 hit</span>
-									</div>
-									<pre class="fk-code fk-code-sm"><code><span class="tok-kw">SELECT</span> id <span class="tok-kw">FROM</span> users <span class="tok-kw">WHERE</span> id <span class="tok-kw">IN</span> (<span class="tok-st">'unk5kzc30k'</span>, <span class="tok-st">'uk5ha6q5xx'</span>, &hellip;);</code></pre>
-									<div class="fk-learned-rows">
-										<div class="fk-learned-row">
-											<div class="fk-learned-main mono">
-												<span>messages.<strong>sender</strong></span>
-												<span class="fk-arrow">&rarr;</span>
-												<span class="fk-target-pill">users.id</span>
-												<span class="fk-badge-learned">LEARNED</span>
-											</div>
-											<div class="fk-learned-reason">Learned from u* IDs (12/12 matched users.id)</div>
-										</div>
-										<div class="fk-learned-row">
-											<div class="fk-learned-main mono">
-												<span>messages.<strong>ticket</strong></span>
-												<span class="fk-arrow">&rarr;</span>
-												<span class="fk-target-pill">tickets.id</span>
-												<span class="fk-badge-learned">LEARNED</span>
-											</div>
-											<div class="fk-learned-reason">Learned from tck_* IDs (12/12 matched tickets.id)</div>
-										</div>
-										<div class="fk-learned-row">
-											<div class="fk-learned-main mono">
-												<span>messages.<strong>reply_to</strong></span>
-												<span class="fk-arrow">&rarr;</span>
-												<span class="fk-target-pill">messages.id</span>
-												<span class="fk-badge-learned">LEARNED</span>
-											</div>
-											<div class="fk-learned-reason">Learned from UUIDs (12/12 matched messages.id)</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<!-- Step 4: Navigation & Guardrails -->
-						<div class="fk-tour-panel" data-step-panel="3" hidden>
-							<div class="fk-tour-grid">
-								<div class="fk-tour-explain">
-									<div class="fk-kicker mono">STEP 04 &middot; FULL NAVIGATION + FALSE-POSITIVE GUARDS</div>
-									<h3>Hover peeks, reverse FKs, ER graph &mdash; with zero guesswork</h3>
-									<p>
-										Learned links behave like first-class foreign keys everywhere: hover to peek target rows, click
-										to jump, press <kbd>Space</kbd> for incoming <strong>Referenced by</strong> counts, inspect the
-										recovered ER Diagram, or Save/Dismiss any link in one click.
-									</p>
-									<ul class="check-list">
-										<li><strong>Polymorphic suppression</strong>: <code>audit_log.entity_ref</code> mixes <code>u*</code>, <code>tck_*</code>, and <code>o*</code> &rarr; detected and never linked to a single table</li>
-										<li><strong>1:1 PK-reversal guard</strong>: never points parent <code>users.id</code> backward at a child extension table</li>
-										<li><strong>Cross-page drift demotion</strong>: if later pages contradict a learned FK, it demotes automatically</li>
-									</ul>
-								</div>
-								<div class="fk-sim-card">
-									<div class="fk-sim-head mono">
-										<span>Guardrail audit on acme-support.db</span>
-										<span class="fk-pill ok">10 learned &middot; 0 FP</span>
-									</div>
-									<div class="fk-sig-list mono">
-										<div class="fk-sig-row">
-											<span class="fk-sig-col">tickets.reporter</span>
-											<span class="fk-sig-sample">u* &rarr; users.id</span>
-											<span class="fk-pill ok">Verified (12/12)</span>
-										</div>
-										<div class="fk-sig-row">
-											<span class="fk-sig-col">tickets.parent</span>
-											<span class="fk-sig-sample">tck_* &rarr; tickets.id</span>
-											<span class="fk-pill ok">Self-ref (12/12)</span>
-										</div>
-										<div class="fk-sig-row">
-											<span class="fk-sig-col">audit_log.actor</span>
-											<span class="fk-sig-sample">u* &rarr; users.id</span>
-											<span class="fk-pill ok">Verified (12/12)</span>
-										</div>
-										<div class="fk-sig-row muted">
-											<span class="fk-sig-col">audit_log.entity_ref</span>
-											<span class="fk-sig-sample">u* + tck_* + o*</span>
-											<span class="fk-pill warn">Polymorphic &middot; blocked</span>
-										</div>
-										<div class="fk-sig-row muted">
-											<span class="fk-sig-col">audit_log.seq_no</span>
-											<span class="fk-sig-sample">1..16 (int)</span>
-											<span class="fk-pill muted">Integer decoy &middot; skipped</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<!-- Benchmark Proof Bar -->
-					<div class="fk-bench-grid" aria-label="SchemaPile-Perm benchmark results">
-						<div class="fk-bench-stat">
-							<div class="fk-bench-val mono">22,989</div>
-							<div class="fk-bench-label">Real-world DDLs tested</div>
-							<div class="fk-bench-sub">SchemaPile-Perm corpus (99,520 declared FKs)</div>
-						</div>
-						<div class="fk-bench-stat">
-							<div class="fk-bench-val mono">100.0%</div>
-							<div class="fk-bench-label">Data-learned precision</div>
-							<div class="fk-bench-sub">0 false positives across 300 populated DB runs</div>
-						</div>
-						<div class="fk-bench-stat">
-							<div class="fk-bench-val mono">97.8&ndash;100%</div>
-							<div class="fk-bench-label">Undeclared FK recall</div>
-							<div class="fk-bench-sub"><code>u*</code>, <code>usr_*</code>, UUIDv4, ULID, &amp; orphan traps</div>
-						</div>
-						<div class="fk-bench-stat">
-							<div class="fk-bench-val mono">~1.0 ms</div>
-							<div class="fk-bench-label">Avg learn time / table</div>
-							<div class="fk-bench-sub">0 ms upfront scan on connect (~1 probe/table)</div>
-						</div>
-					</div>
-
-					<!-- Real Captured Screenshots -->
-					<div class="fk-gallery">
-						<figure class="fk-shot-card">
-							<img
-								src="./assets/shot-fk-learning-dark.png"
-								alt="DataDip messages table with passively learned ticket, sender, and reply_to FK pills and live hover peek"
-								loading="lazy"
-								class="zoomable"
-							/>
-							<figcaption>
-								<strong>Live learned pills &amp; hover peek</strong>
-								<span><code>ticket</code>, <code>sender</code>, and UUID <code>reply_to</code> link automatically &mdash; hover any cell to inspect the target row.</span>
-							</figcaption>
-						</figure>
-						<figure class="fk-shot-card">
-							<img
-								src="./assets/shot-fk-modal-dark.png"
-								alt="DataDip Foreign Key Link modal showing LEARNED badge, exact match count provenance, and Save/Dismiss actions"
-								loading="lazy"
-								class="zoomable"
-							/>
-							<figcaption>
-								<strong>Transparent provenance &amp; control</strong>
-								<span>Every learned link shows its exact evidence (<code>12/12 matched users.id</code>) with one-click <strong>Save</strong> or permanent <strong>Dismiss</strong>.</span>
-							</figcaption>
-						</figure>
-						<figure class="fk-shot-card">
-							<img
-								src="./assets/shot-fk-er-dark.png"
-								alt="DataDip ER Diagram showing 10 relationships recovered passively from a database with zero declared foreign keys"
-								loading="lazy"
-								class="zoomable"
-							/>
-							<figcaption>
-								<strong>Zero-FK ER Diagram recovered</strong>
-								<span>All 10 relationships materialize in the SVG graph while polymorphic <code>entity_ref</code> and integer <code>seq_no</code> stay unlinked.</span>
-							</figcaption>
-						</figure>
-					</div>
-				</div>
-			</section>
-
-			<!-- GRAND RELEASE SHOWCASE: What's New in v0.2.0 -->
-			<section id="whats-new" class="section alt-bg">
-				<div class="container">
-					<div class="section-head">
-						<span class="badge accent" style="margin-bottom:10px">GRAND RELEASE &middot; v0.2.0</span>
-						<h2>Ten big upgrades, zero extra bloat</h2>
-						<p>
-							Visual schema exploration, one-keystroke column statistics, multi-client workspaces, permanently locked
-							read-only replicas, transactional CSV/JSON import, and deep SQLite internals — just 42 MB, still zero
-							Electron.
-						</p>
-					</div>
-
-					<div class="release-grid">
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-er-diagram-dark.png"
-									alt="DataDip v0.2.0 interactive pure-SVG Schema and ER Diagram with foreign-key curves"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge accent">NEW</span>
-									<h3>Interactive Schema / ER Diagram</h3>
-								</div>
-								<p>
-									See your entire relational graph in pure SVG (<code>/c/:id/er</code>). Drag table cards to arrange,
-									pan and zoom smoothly, hover any table to illuminate its foreign-key neighborhood, and click any card
-									to jump straight into its rows.
-								</p>
-							</div>
-						</article>
-
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-profile-dark.png"
-									alt="DataDip v0.2.0 Column Profile showing row count, distinct count, null percentage, min/max, and top value bars"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge accent">NEW</span>
-									<h3>One-Key Column Profiling (<kbd>p</kbd>)</h3>
-								</div>
-								<p>
-									Press <kbd>p</kbd> on any focused cell (or click <code>&#931;</code> in a column header) for instant
-									total rows, distinct count, null %, min/max, and top-10 proportional bars. Click any bar to filter the
-									table immediately. Works across SQLite and PostgreSQL.
-								</p>
-							</div>
-						</article>
-
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-workspaces-dark.png"
-									alt="DataDip v0.2.0 Home screen with color-coded client workspaces, tags, and Locked RO badges"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge prod">SAFETY + ORG</span>
-									<h3>Workspaces &amp; Locked Read-Only Replicas</h3>
-								</div>
-								<p>
-									Group databases by client or environment with color accents and <code>#tags</code> indexed in
-									<kbd>&#8984;K</kbd>. Flag replicas <strong>Lock permanently Read-Only</strong> to hide Write buttons
-									and enforce HTTP 403 on the server; production DBs now require typing the exact DB name to arm writes.
-								</p>
-							</div>
-						</article>
-
-						<article class="release-card">
-							<figure class="release-media">
-								<img
-									src="./assets/shot-db-info-light.png"
-									alt="DataDip v0.2.0 Database Info modal displaying SQLite PRAGMA values, WAL size, user_version, and maintenance buttons"
-									loading="lazy"
-									class="zoomable"
-								/>
-							</figure>
-							<div class="release-card-body">
-								<div class="release-card-head">
-									<span class="badge ok">SQLITE + MACOS</span>
-									<h3>PRAGMA/WAL Inspector, Triggers, &amp; Simulators</h3>
-								</div>
-								<p>
-									Inspect SQLite version, file/WAL/SHM sizes, <code>user_version</code>, and freelist pages, or run
-									RW-gated <strong>WAL Checkpoint</strong> and <strong>VACUUM</strong>. View table Triggers, collapse
-									FTS5 shadow tables automatically, and discover iOS Simulator &amp; macOS App Container DBs in one
-									click.
-								</p>
-							</div>
-						</article>
-					</div>
-
-					<div class="more-v02">
-						<div class="more-v02-title mono">ALSO SHIPPED IN v0.2.0</div>
-						<div class="more-v02-grid">
-							<div class="mini-feat">
-								<strong>Teammate Slug Links</strong>
-								<span>Hit <strong>Share</strong> to copy <code>/c/billing-prod/t/invoices?...</code> resolved by DB name instead of local IDs.</span>
-							</div>
-							<div class="mini-feat">
-								<strong>Cross-DB History Search</strong>
-								<span>Filter executed SQL live across <strong>This DB</strong> or <strong>All DBs</strong> right inside the Console History drawer.</span>
-							</div>
-							<div class="mini-feat">
-								<strong>Duplicate Row &amp; CSV/JSON Import</strong>
-								<span>Duplicate rows from Row Inspector or import CSV/JSON files with column mapping in a single transaction.</span>
-							</div>
-							<div class="mini-feat">
-								<strong><code>~/.ssh/config</code> Alias Picker</strong>
-								<span>Autofill SSH host, user, and port from your SSH config (including <code>Include</code> files) in one click.</span>
-							</div>
-							<div class="mini-feat">
-								<strong>Target-Bound Prod Unlock</strong>
-								<span>Typing the exact production DB name unlocks writes and auto-relocks the moment you switch DBs.</span>
-							</div>
-							<div class="mini-feat">
-								<strong>In-App What&apos;s New Modal</strong>
-								<span>Click the <code>v0.2.0</code> pill in the top bar or press <kbd>&#8984;K</kbd> &rarr; <em>Changelog</em> anytime.</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Core Features Grid -->
 			<section id="features" class="section">
-				<div class="container">
-					<div class="section-head">
-						<h2>Built for debugging real production data</h2>
-						<p>
-							No bloated wizard dialogs, no JVM warm-up, no Electron RAM tax. Just the tools you actually reach for
-							during an incident or schema deep dive.
-						</p>
-					</div>
-
-					<div class="bento-grid">
-						<article class="card">
-							<div class="card-kicker mono">01 / NAVIGATION &amp; ER</div>
-							<h3>Web-native FKs &amp; interactive ER diagram</h3>
-							<p>
-								Every foreign key (declared, inferred, or virtual) is a real link. Hover to peek, click to jump, press
-								<kbd>Space</kbd> for incoming <strong>Referenced by</strong> counts, or open the pan/zoom
-								<strong>ER Diagram</strong>. Share filtered views by database name and use <kbd>&#8984;[</kbd> /
-								<kbd>&#8984;]</kbd> for history.
-							</p>
-						</article>
-
-						<article class="card">
-							<div class="card-kicker mono">02 / STAGED INLINE EDITING</div>
-							<h3>Edit cells inline, preview exact SQL, commit atomically</h3>
-							<p>
-								Switch to Read-Write to double-click cells, insert or duplicate rows, mark rows for deletion, or import
-								CSV/JSON with column mapping. Pending changes highlight in amber until you review the parameterized SQL
-								preview and commit in one atomic transaction (<kbd>&#8984;S</kbd>) — or Discard in one click.
-							</p>
-						</article>
-
-						<article class="card">
-							<div class="card-kicker mono">03 / PRODUCTION SAFETY</div>
-							<h3>Read-only by default, locked in prod</h3>
-							<p>
-								Every database opens Read-Only at the driver and SQL-transaction layer, or lock replicas permanently
-								Read-Only (<code>LOCKED RO</code>). Production DBs show a crimson bar, require typing the exact DB name
-								to arm writes, and auto-relock after 10 minutes idle or when switching databases.
-							</p>
-						</article>
-
-						<article class="card">
-							<div class="card-kicker mono">04 / SQL &amp; PROFILING</div>
-							<h3>Parallel consoles &amp; 1-key column profiles</h3>
-							<p>
-								Run tabbed or split CodeMirror 6 consoles (<kbd>&#8984;E</kbd>) with autocomplete, formatting,
-								<code>EXPLAIN</code>, real query cancellation (<kbd>&#8984;.</kbd>), and cross-DB searchable history.
-								Press <kbd>p</kbd> on any column for instant null %, distinct count, min/max, and clickable top-value
-								filters.
-							</p>
-						</article>
-
-						<article class="card">
-							<div class="card-kicker mono">05 / OMNIBAR &amp; WORKSPACES</div>
-							<h3>Paste a ticket ID, organize by client</h3>
-							<p>
-								Group connections into color-coded workspace folders and tags, pick hosts straight from
-								<code>~/.ssh/config</code>, and hit <kbd>&#8984;K</kbd> to jump across tables, columns, tags, or paste
-								any ticket ID to locate matching primary and foreign keys everywhere.
-							</p>
-						</article>
-
-						<article class="card">
-							<div class="card-kicker mono">06 / EVERY SQLITE + EXPORT</div>
-							<h3>Local, SSH (Bun / Python / sqlite3), Turso, &amp; D1</h3>
-							<p>
-								Watch local <code>.db</code>/<code>-wal</code> files live, discover iOS Simulator DBs, inspect PRAGMAs,
-								connect over SSH using whatever runtime is on the server, query Turso &amp; Cloudflare D1, and export up
-								to 100k rows as CSV, TSV, JSON, Markdown, or SQL.
-							</p>
-						</article>
-					</div>
-				</div>
-			</section>
-
-			<!-- Deep-Dive Visual Spotlights -->
-			<section id="safety" class="section alt-bg">
 				<div class="container spotlights">
 					<div class="spotlight">
 						<div class="spotlight-copy">
-							<span class="badge accent">Relational Navigation</span>
 							<h3>Follow relationships in both directions</h3>
 							<p>
-								Click a foreign-key pill to jump from <code>invoices.org_id</code> straight into
-								<code>organizations</code>. Press <kbd>Space</kbd> on any row to inspect formatted fields and see every
-								table referencing that record — with live row counts you can click straight into.
+								Click a foreign key to open the row it points to. Press <kbd>Space</kbd> on any row to list every table
+								that references it, with clickable row counts.
 							</p>
 							<ul class="check-list">
-								<li>Hover any FK cell to peek the target row without leaving your table</li>
-								<li>Pin the first column (<strong>Freeze 1st</strong>) and drag-resize or double-click auto-fit headers</li>
-								<li>Copy cells (<kbd>&#8984;C</kbd>) or full rows with headers as TSV (<kbd>&#8984;&#8679;C</kbd>)</li>
+								<li>Hover over a foreign key to preview its row</li>
+								<li>Move back and forward with <kbd>&#8984;[</kbd> and <kbd>&#8984;]</kbd></li>
+								<li>Copy a shareable link to any filtered view</li>
 							</ul>
 						</div>
 						<figure class="spotlight-media">
 							<img
 								src="./assets/shot-inspector-light.png"
-								alt="DataDip Row Inspector showing incoming foreign key counts across tables in light mode"
+								alt="Row inspector showing counts of rows in other tables that reference the selected row"
 								loading="lazy"
 								class="zoomable"
 							/>
@@ -1035,23 +229,22 @@
 
 					<div class="spotlight reverse">
 						<div class="spotlight-copy">
-							<span class="badge accent">SQL Console</span>
-							<h3>Clickable foreign keys right inside SQL results</h3>
+							<h3>Find links your schema never declared</h3>
 							<p>
-								DataDip detects the source table of your query and turns foreign-key columns in the result grid into
-								clickable links. Run multiple queries concurrently without blocking table browsing, split two consoles
-								side by side, and search query history across every database.
+								Many databases omit foreign-key constraints, and columns are named <code>sender</code> or
+								<code>reply_to</code>. As you browse, DataDip spots ID patterns, checks a sample against the likely table,
+								and turns matching columns into links without scanning your database.
 							</p>
 							<ul class="check-list">
-								<li>Active-statement highlight + run single (<kbd>&#8984;&#8629;</kbd>) or run all (<kbd>&#8984;&#8679;&#8629;</kbd>)</li>
-								<li>Real server-side cancellation (<kbd>&#8984;.</kbd>) on SQLite workers and PostgreSQL</li>
-								<li>Cross-connection searchable query history (<kbd>&#8984;&#8679;H</kbd>) and saved consoles</li>
+								<li>Each learned link shows its evidence, such as 12 of 12 values matched</li>
+								<li>Save or dismiss each link</li>
+								<li>No false links across 300 populated test databases</li>
 							</ul>
 						</div>
 						<figure class="spotlight-media">
 							<img
-								src="./assets/shot-console-dark.png"
-								alt="DataDip SQL Console running a JOIN query with clickable foreign keys in dark mode"
+								src="./assets/shot-fk-learning-dark.png"
+								alt="Messages table with learned foreign-key links for ticket, sender, and reply_to"
 								loading="lazy"
 								class="zoomable"
 							/>
@@ -1060,24 +253,20 @@
 
 					<div class="spotlight">
 						<div class="spotlight-copy">
-							<span class="badge prod">Inline Staged Editing &amp; Prod Safety</span>
-							<h3>Edit cells inline. Preview the exact SQL. Commit atomically.</h3>
+							<h3>Paste an ID, find its row</h3>
 							<p>
-								No need to hand-write <code>UPDATE</code> statements for routine fixes. Unlock Read-Write, double-click
-								any cell (or edit multi-line JSON/text in the Cell Viewer), stage multiple edits, inserts, row
-								duplicates, or deletes highlighted in amber, review the exact generated SQL, and commit everything in
-								one atomic transaction &mdash; or discard in one click.
+								Copy an ID from a support ticket or log, press <kbd>&#8984;K</kbd>, and paste it. DataDip finds every
+								table where that ID appears as a key.
 							</p>
 							<ul class="check-list">
-								<li>Amber-highlighted staged inline edits (<kbd>&#8984;S</kbd>) with full SQL preview &amp; one-click Discard</li>
-								<li>Production mode: crimson strip, type-DB-name write unlock, 10m &amp; switch-away auto-relock</li>
-								<li>Driver-level Read-Only default + permanent <code>alwaysReadOnly</code> lock for prod replicas</li>
+								<li>Search tables, columns, consoles, and connections from the same box</li>
+								<li>Switch between recent databases and tables with <kbd>&#8963;R</kbd></li>
 							</ul>
 						</div>
 						<figure class="spotlight-media">
 							<img
-								src="./assets/shot-prod-safety.png"
-								alt="DataDip Production Safety bar with Read-Write timer and Commit Pending Edits SQL preview"
+								src="./assets/shot-omnibar-dark.png"
+								alt="Search box matching one ID across five tables"
 								loading="lazy"
 								class="zoomable"
 							/>
@@ -1086,23 +275,108 @@
 
 					<div class="spotlight reverse">
 						<div class="spotlight-copy">
-							<span class="badge accent">Omnibar &middot; &#8984;K</span>
-							<h3>Paste an ID from a support ticket. Jump straight to the row.</h3>
+							<h3>Edit safely, even in production</h3>
 							<p>
-								Stop writing five <code>SELECT * FROM ... WHERE id = ...</code> queries just to figure out which table
-								owns an opaque ID. Paste it into <kbd>&#8984;K</kbd>, hit <strong>Find ID in DB</strong>, and jump
-								directly to every matching primary or foreign key row.
+								Every database opens read-only. Enable editing to change cells or add and delete rows, then review the
+								exact SQL and commit in one transaction or discard all changes.
 							</p>
 							<ul class="check-list">
-								<li>Fuzzy-search tables, columns, workspaces, tags, consoles, and connections</li>
-								<li>Recent Databases &amp; Tables switcher on <kbd>&#8963;R</kbd></li>
-								<li>Live connection config in hand-editable <code>~/.datadip/data/connections.ason</code></li>
+								<li>Production databases show a red banner and require you to type the database name before editing</li>
+								<li>Editing locks automatically after 10 minutes idle or when you switch databases</li>
+								<li>Permanently lock any read replica as read-only</li>
 							</ul>
 						</div>
 						<figure class="spotlight-media">
 							<img
-								src="./assets/shot-omnibar-dark.png"
-								alt="DataDip Omnibar finding matching primary and foreign key rows across five tables"
+								src="./assets/shot-prod-safety.png"
+								alt="Production banner and SQL preview of staged edits"
+								loading="lazy"
+								class="zoomable"
+							/>
+						</figure>
+					</div>
+
+					<div class="spotlight">
+						<div class="spotlight-copy">
+							<h3>A SQL console that stays out of the way</h3>
+							<p>
+								Run multiple queries in parallel while you keep browsing. Foreign keys in query results stay clickable,
+								and any result can switch to a chart.
+							</p>
+							<ul class="check-list">
+								<li>Cancel a running query with <kbd>&#8984;.</kbd></li>
+								<li>Search query history across one database or all of them</li>
+								<li>Export up to 100,000 rows as CSV, TSV, JSON, Markdown, or SQL</li>
+							</ul>
+						</div>
+						<figure class="spotlight-media">
+							<img
+								src="./assets/shot-console-dark.png"
+								alt="SQL console showing a JOIN result with clickable foreign keys"
+								loading="lazy"
+								class="zoomable"
+							/>
+						</figure>
+					</div>
+
+					<div class="spotlight reverse">
+						<div class="spotlight-copy">
+							<h3>Product analytics from existing tables</h3>
+							<p>
+								Point DataDip at an events, orders, or audit table. It detects the time, event, and user columns and
+								builds trends, conversion funnels, retention charts, and per-user timelines.
+							</p>
+							<ul class="check-list">
+								<li>Click any chart point to open the underlying rows</li>
+								<li>Excludes admins and test accounts by default</li>
+								<li>Share a chart by link or export it as SVG</li>
+							</ul>
+						</div>
+						<figure class="spotlight-media">
+							<img
+								src="./assets/shot-analytics-funnel-dark.png"
+								alt="Conversion funnel showing drop-off between steps"
+								loading="lazy"
+								class="zoomable"
+							/>
+						</figure>
+					</div>
+
+					<div class="spotlight">
+						<div class="spotlight-copy">
+							<h3>Readable timestamps and IDs</h3>
+							<p>
+								Numeric timestamps like <code>1732700000000</code> appear as dates, and DataDip decodes embedded times
+								from IDs such as UUIDv7, ULID, and Snowflakes. Choose UTC, local, relative, or raw format per column.
+							</p>
+						</div>
+						<figure class="spotlight-media">
+							<img
+								src="./assets/shot-lenses-dark.png"
+								alt="Table showing numeric timestamps and time-bearing IDs formatted as dates"
+								loading="lazy"
+								class="zoomable"
+							/>
+						</figure>
+					</div>
+
+					<div class="spotlight reverse">
+						<div class="spotlight-copy">
+							<h3>See the whole schema</h3>
+							<p>
+								View every table and relationship in an interactive ER diagram. Drag tables to arrange them, click any
+								table to open it, or press <kbd>p</kbd> in a column to see null rates, distinct counts, and top values.
+							</p>
+							<ul class="check-list">
+								<li>Group connections into workspaces with colors and tags</li>
+								<li>Inspect SQLite WAL size and triggers, and run checkpoint or VACUUM</li>
+								<li>Discover databases in iOS simulators and macOS app containers</li>
+							</ul>
+						</div>
+						<figure class="spotlight-media">
+							<img
+								src="./assets/shot-er-diagram-dark.png"
+								alt="Interactive ER diagram of tables and foreign-key links"
 								loading="lazy"
 								class="zoomable"
 							/>
@@ -1116,7 +390,7 @@
 				<div class="container">
 					<div class="section-head">
 						<h2>How DataDip compares</h2>
-						<p>An honest breakdown against the database GUIs developers reach for most.</p>
+						<p>Side-by-side comparison with common database clients.</p>
 					</div>
 
 					<div class="table-scroll">
@@ -1138,111 +412,111 @@
 							</thead>
 							<tbody>
 								<tr>
-									<th>License &amp; Pricing</th>
-									<td class="col-datadip"><strong>Free &middot; MIT Open Source</strong></td>
+									<th>License and pricing</th>
+									<td class="col-datadip"><strong>Free (MIT license)</strong></td>
 									<td>Paid ($99+ license)</td>
 									<td>Paid ($109+/yr)</td>
 									<td>Apache CE / Paid PRO</td>
 									<td>GPL CE / Paid Ultimate</td>
 								</tr>
 								<tr>
-									<th>Runtime &amp; Footprint</th>
-									<td class="col-datadip"><strong>Native macOS WKWebView + Bun (~42 MB)</strong></td>
+									<th>Runtime and size</th>
+									<td class="col-datadip"><strong>Native macOS app (43 MB)</strong></td>
 									<td>Native (Swift/C++)</td>
 									<td>JVM (JetBrains IDE)</td>
 									<td>JVM (Eclipse RCP)</td>
 									<td>Electron (Chromium)</td>
 								</tr>
 								<tr>
-									<th>Inline Staged Editing &amp; Atomic SQL Preview</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Staged diffs + exact SQL + 1-tx commit</td>
+									<th>Staged editing with SQL preview</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Exact SQL preview, single-transaction commit</td>
 									<td>Yes</td>
 									<td>Yes</td>
 									<td>Yes</td>
 									<td>Partial</td>
 								</tr>
 								<tr>
-									<th>SQLite over SSH (Multiplexed)</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Auto <code>bun</code> / <code>python3</code> / <code>sqlite3</code></td>
+									<th>SQLite over SSH</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Uses server Bun, Python, or sqlite3</td>
 									<td>No (SFTP copy)</td>
 									<td>No (SFTP copy)</td>
 									<td>No (SFTP copy)</td>
 									<td>No</td>
 								</tr>
 								<tr>
-									<th>Serverless SQLite (Turso / Cloudflare D1)</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Native Hrana HTTP &amp; D1 REST</td>
+									<th>Turso and Cloudflare D1</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Built-in support</td>
 									<td>Turso (plugin)</td>
 									<td>JDBC driver</td>
 									<td>JDBC driver</td>
 									<td>Turso</td>
 								</tr>
 								<tr>
-									<th>Read-Only Default &amp; Permanent RO Lock</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Default RO + <code>LOCKED RO</code></td>
+									<th>Read-only default and permanent lock</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Default read-only, plus permanent lock</td>
 									<td>Opt-in per connection</td>
 									<td>Opt-in per connection</td>
 									<td>Opt-in per connection</td>
 									<td>Opt-in per connection</td>
 								</tr>
 								<tr>
-									<th>Target-Bound Prod Unlock &amp; Auto-Relock</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Type DB name + 10m / switch relock</td>
+									<th>Production write lock and auto-relock</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Type DB name; 10-minute or switch relock</td>
 									<td>Color tag + Safe Mode</td>
 									<td>Color tag</td>
 									<td>Color tag</td>
 									<td>Color tag</td>
 								</tr>
 								<tr>
-									<th>Built-in Product Analytics (Trends, Funnels, Retention)</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Zero-setup charts + SVG export</td>
+									<th>Built-in product analytics</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Trends, funnels, retention, SVG export</td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 								</tr>
 								<tr>
-									<th>Smart Value Lenses (Epochs, CoreData, UUIDv7, Snowflakes)</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Auto-decode + per-column modes</td>
+									<th>Readable timestamps and time-bearing IDs</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Epochs, CoreData, UUIDv7, Snowflakes</td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 								</tr>
 								<tr>
-									<th>Passive FK Learning (Zero Declared FKs)</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> ID signatures + ~1 ms PK proof</td>
+									<th>Learn undeclared foreign keys</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Verified from browsed rows, no full scans</td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 								</tr>
 								<tr>
-									<th>Browser-Style FK Jump + Back/Forward</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> URL history + reverse FKs</td>
+									<th>Foreign-key links with back and forward</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> History trail and reverse links</td>
 									<td>FK jump (no trail)</td>
 									<td>FK jump</td>
 									<td>FK jump</td>
 									<td>Basic FK jump</td>
 								</tr>
 								<tr>
-									<th>Interactive Schema / ER Diagram</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Instant pure-SVG graph</td>
+									<th>Interactive ER diagram</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Built-in</td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp yes">Yes</span> Built-in</td>
 									<td><span class="cmp yes">Yes</span> Built-in</td>
 									<td><span class="cmp no">No</span></td>
 								</tr>
 								<tr>
-									<th>1-Key Column Profiling (<kbd>p</kbd>)</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Null %, distinct, clickable top 10</td>
+									<th>Column profiling</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Press <kbd>p</kbd> for nulls, distinct, top 10</td>
 									<td><span class="cmp no">No</span></td>
 									<td>Value editor / stats</td>
 									<td>Basic column stats</td>
 									<td><span class="cmp no">No</span></td>
 								</tr>
 								<tr>
-									<th>Paste Any ID &rarr; Search All Tables</th>
+									<th>Search all tables by ID</th>
 									<td class="col-datadip"><span class="cmp yes">Yes</span> Built-in (<code>&#8984;K</code>)</td>
 									<td><span class="cmp no">No</span></td>
 									<td>Full-text search</td>
@@ -1250,32 +524,32 @@
 									<td><span class="cmp no">No</span></td>
 								</tr>
 								<tr>
-									<th>Teammate Slug URLs (by DB name)</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> 1-click <strong>Share</strong> link</td>
+									<th>Shareable view links</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Resolved by connection name</td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 									<td><span class="cmp no">No</span></td>
 								</tr>
 								<tr>
-									<th>Local SQLite Live <code>.db</code> Refresh &amp; Simulators</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> <code>fs.watch</code> + iOS Sim discovery</td>
+									<th>Live local SQLite refresh and simulators</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Auto-refresh and iOS simulator discovery</td>
 									<td>Manual refresh</td>
 									<td>Manual refresh</td>
 									<td>Manual refresh</td>
 									<td>Manual refresh</td>
 								</tr>
 								<tr>
-									<th>SSH Tunnels &amp; <code>~/.ssh/config</code> Picker</th>
-									<td class="col-datadip"><span class="cmp yes">Yes</span> Alias picker + <code>SSH_ASKPASS</code></td>
+									<th>SSH tunnels and SSH config picker</th>
+									<td class="col-datadip"><span class="cmp yes">Yes</span> Host picker and in-app password prompts</td>
 									<td><span class="cmp yes">Yes</span> Built-in SSH</td>
 									<td><span class="cmp yes">Yes</span> Built-in SSH</td>
 									<td><span class="cmp yes">Yes</span> Built-in SSH</td>
 									<td><span class="cmp yes">Yes</span> Built-in SSH</td>
 								</tr>
 								<tr>
-									<th>Database Engines</th>
-									<td class="col-datadip"><strong>SQLite &amp; PostgreSQL</strong></td>
+									<th>Database engines</th>
+									<td class="col-datadip"><strong>SQLite and PostgreSQL</strong></td>
 									<td>15+ engines</td>
 									<td>25+ engines</td>
 									<td>80+ engines</td>
@@ -1285,10 +559,9 @@
 						</table>
 					</div>
 
-					<p class="honest-note">
-						<strong>Honest scope note:</strong> DataDip focuses deeply on <strong>SQLite</strong> and
-						<strong>PostgreSQL</strong> right now. If you need MySQL, MSSQL, Oracle, or Snowflake today, TablePlus,
-						DataGrip, or DBeaver are better fits.
+					<p class="scope-note">
+						<strong>Scope:</strong> DataDip supports <strong>SQLite</strong> and <strong>PostgreSQL</strong>. If you
+						need MySQL, MSSQL, Oracle, or Snowflake, use TablePlus, DataGrip, or DBeaver.
 					</p>
 				</div>
 			</section>
@@ -1297,26 +570,26 @@
 			<section id="shortcuts" class="section alt-bg">
 				<div class="container">
 					<div class="section-head">
-						<h2>Keyboard-first without fighting macOS</h2>
+						<h2>Keyboard shortcuts</h2>
 						<p>
-							Familiar TablePlus &amp; DataGrip bindings while keeping native macOS Emacs keys
-							(<code>Ctrl+A/E/K</code>) and CodeMirror indent/dedent intact.
+							Familiar shortcuts from TablePlus and DataGrip. Standard macOS text-editing keys
+							(<code>Ctrl+A/E/K</code>) and editor indent shortcuts stay intact.
 						</p>
 					</div>
 
 					<div class="kbd-grid">
-						<div class="kbd-item"><kbd>&#8984;K</kbd><span>Omnibar: jump to table, console, workspace, or Find ID across DB</span></div>
-						<div class="kbd-item"><kbd>&#8963;R</kbd><span>Recent databases &amp; tables switcher</span></div>
-						<div class="kbd-item"><kbd>&#8984;E</kbd><span>Open or focus active SQL Console</span></div>
-						<div class="kbd-item"><kbd>&#8984;&#8629;</kbd><span>Run active SQL statement (or follow focused FK cell)</span></div>
-						<div class="kbd-item"><kbd>&#8984;.</kbd><span>Cancel running query immediately</span></div>
-						<div class="kbd-item"><kbd>Space</kbd><span>Toggle Row Inspector with incoming FK counts</span></div>
-						<div class="kbd-item"><kbd>p</kbd><span>Profile focused column (null %, distinct, clickable top 10)</span></div>
-						<div class="kbd-item"><kbd>&#8984;[</kbd> <kbd>&#8984;]</kbd><span>Navigate Back / Forward across FK jumps</span></div>
-						<div class="kbd-item"><kbd>&#8984;&#8679;C</kbd><span>Copy focused row with column headers as TSV</span></div>
-						<div class="kbd-item"><kbd>&#8984;S</kbd><span>Commit staged inline edits (with SQL preview)</span></div>
-						<div class="kbd-item"><kbd>&#8984;O</kbd><span>Open a local SQLite file directly in DataDip.app</span></div>
-						<div class="kbd-item"><kbd>&#8984;&#8679;H</kbd><span>Toggle cross-DB searchable Query History in Console</span></div>
+						<div class="kbd-item"><kbd>&#8984;K</kbd><span>Search tables, consoles, workspaces, or any ID</span></div>
+						<div class="kbd-item"><kbd>&#8963;R</kbd><span>Switch between recent databases and tables</span></div>
+						<div class="kbd-item"><kbd>&#8984;E</kbd><span>Open or focus the SQL console</span></div>
+						<div class="kbd-item"><kbd>&#8984;&#8629;</kbd><span>Run the current SQL statement, or follow a focused foreign key</span></div>
+						<div class="kbd-item"><kbd>&#8984;.</kbd><span>Cancel a running query</span></div>
+						<div class="kbd-item"><kbd>Space</kbd><span>Toggle the row inspector with incoming foreign-key counts</span></div>
+						<div class="kbd-item"><kbd>p</kbd><span>Profile the focused column (nulls, distinct values, top 10)</span></div>
+						<div class="kbd-item"><kbd>&#8984;[</kbd> <kbd>&#8984;]</kbd><span>Go back and forward across foreign-key jumps</span></div>
+						<div class="kbd-item"><kbd>&#8984;&#8679;C</kbd><span>Copy the focused row with column headers as TSV</span></div>
+						<div class="kbd-item"><kbd>&#8984;S</kbd><span>Review SQL and commit staged edits</span></div>
+						<div class="kbd-item"><kbd>&#8984;O</kbd><span>Open a local SQLite file in the macOS app</span></div>
+						<div class="kbd-item"><kbd>&#8984;&#8679;H</kbd><span>Toggle query history across databases</span></div>
 					</div>
 				</div>
 			</section>
@@ -1327,7 +600,7 @@
 					<div class="section-head">
 						<h2>Changelog</h2>
 						<p>
-							Every release is also browsable right inside DataDip via the <code>v0.5.0</code> pill in the top bar or
+							You can also read release notes inside DataDip from the version number in the top bar or via
 							<kbd>&#8984;K</kbd> &rarr; <em>Changelog</em>.
 						</p>
 					</div>
@@ -1358,7 +631,6 @@
 							<div class="cl-release-head">
 								<div class="cl-ver-group">
 									<span class="cl-ver mono">v0.5.0</span>
-									<span class="badge ok">LATEST</span>
 									<span class="cl-date mono">2026-11-27</span>
 								</div>
 								<div class="cl-links">
@@ -1369,59 +641,54 @@
 									</a>
 								</div>
 							</div>
-							<h3 class="cl-headline">Product Analytics Workspace, Smart Value Lenses, SQL Charts, &amp; WebSocket Live Push</h3>
+							<h3 class="cl-headline">Product analytics, readable timestamps and IDs, SQL charts, and reliable multi-tab updates</h3>
 							<p class="cl-summary">
-								Explore event trends, conversion funnels, cohort retention, and per-person timelines straight from SQLite
-								and PostgreSQL without a separate analytics stack, decode epochs and time-bearing IDs inline, plot
-								grouped SQL query results, and stream live updates over WebSocket.
+								Explore event trends, conversion funnels, retention, and per-user timelines directly from SQLite and
+								PostgreSQL. Format timestamps and time-bearing IDs inline, plot SQL results as charts, and keep multiple
+								browser tabs responsive.
 							</p>
 							<ul class="cl-list">
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Product Analytics workspace (<code>/c/:id/analytics</code>)</strong> — Zero-setup Trends
-										(Area, Line, Stacked Bar, Bar with top-N breakdown, URL route normalization, &amp; click-to-browse
-										drill-down), Conversion Funnels (visitor&rarr;user identity stitching, median step time, drop-off
-										inspection, &amp; SQL pre-filtering), Cohort Retention heatmaps, People session timelines, and Saved
-										Charts across SQLite &amp; PostgreSQL (including Apple CoreData <code>cocoa_s</code> &amp;
-										<code>epoch_us</code>).
+										<strong>Product analytics</strong> &mdash; Trends (area, line, stacked bar, and bar charts with top-N
+										breakdown, route grouping, and click-to-browse drill-down), conversion funnels (visitor-to-user
+										matching, median step time, drop-off rows, and SQL filters), cohort retention heatmaps, per-user
+										timelines, and saved charts for SQLite and PostgreSQL.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>FK-aware user directory, exclusions, shareable URLs, &amp; UTC/Local toggle</strong> — Resolves
-										real usernames from linked user tables, defaults to signed-in users while excluding admins/test accounts
-										(with per-connection Exclude People popover), encodes full chart/actor state in shareable URLs, adds a
-										persisted <strong>UTC / Local</strong> toggle, batches Trends SQL into one round-trip, and flags
-										120k-row Funnel/Retention caps explicitly.
+										<strong>User labels, exclusions, shareable chart URLs, and timezone toggle</strong> &mdash; Looks up
+										usernames from linked user tables, excludes admins and test accounts by default (editable per
+										connection), stores chart state in shareable URLs, adds a saved <strong>UTC / Local</strong> toggle,
+										and warns when funnel or retention scans hit the 120,000-row cap.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Smart Value Lenses across Table, SQL Console, &amp; Row Inspector</strong> — Auto-detects Unix
-										<code>s</code>/<code>ms</code>/<code>&mu;s</code>/<code>ns</code>, Apple/CoreData <code>cocoa_s</code>,
-										Crockford <code>tid</code>, UUIDv7/v1, ULID, KSUID, ObjectId, and Twitter/Discord Snowflakes (preserving
-										raw IDs by default) with per-column <code>UTC</code> / <code>Local</code> / <code>Relative</code> /
-										<code>Inline</code> / <code>Raw</code> controls persisted per table.
+										<strong>Readable timestamps and time-bearing IDs</strong> &mdash; Detects Unix timestamps, Apple
+										CoreData timestamps, UUIDv7, UUIDv1, ULID, KSUID, ObjectId, and Twitter/Discord Snowflakes across
+										tables, SQL results, and the row inspector. Choose Local, UTC, Relative, Inline, or Raw format per
+										column.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="sql">
 									<span class="cl-tag tag-sql mono">SQL</span>
 									<div>
-										<strong>SQL Console Result Charts with auto-pivot &amp; Export SVG</strong> — Toggle any query result
-										between <strong>Table</strong> and <strong>Chart</strong>, auto-pivoting long-format grouped SQL queries
-										into multi-series charts with a manual Series selector and one-click standalone <strong>Export
-										SVG</strong>.
+										<strong>SQL result charts and SVG export</strong> &mdash; Switch any query result between
+										<strong>Table</strong> and <strong>Chart</strong>, auto-pivoting grouped queries into multi-series
+										charts, with a series selector and one-click <strong>Export SVG</strong>.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="fix">
 									<span class="cl-tag tag-fix mono">FIX</span>
 									<div>
-										<strong>WebSocket live push (<code>/api/ws</code>) &amp; fail-fast watchdogs</strong> — Replaces per-tab
-										persistent HTTP/1.1 SSE streams (preventing the 6-tab localhost browser deadlock) with a single
-										WebSocket per tab, active ping/pong heartbeats, and immediate offline/unresponsive banners.
+										<strong>Reliable multi-tab connections</strong> &mdash; Switched live updates to WebSocket so opening
+										six or more browser tabs no longer stalls the app, and added an offline banner when the local server
+										stops responding.
 									</div>
 								</li>
 							</ul>
@@ -1442,46 +709,42 @@
 									</a>
 								</div>
 							</div>
-							<h3 class="cl-headline">Multi-Runtime SSH SQLite, Serverless SQLite (Turso &amp; D1), &amp; Passive FK Learning</h3>
+							<h3 class="cl-headline">SSH SQLite without Bun, Turso and Cloudflare D1, and learned foreign keys</h3>
 							<p class="cl-summary">
-								Connect to remote SQLite over SSH without installing Bun (auto-detecting <code>bun</code>,
-								<code>python3</code>, or <code>sqlite3</code> CLI), query Turso/libSQL and Cloudflare D1 natively, and
-								watch DataDip learn undeclared foreign keys automatically as you browse.
+								Connect to remote SQLite over SSH using Bun, Python, or sqlite3 already on the server, query Turso and
+								Cloudflare D1, and let DataDip learn undeclared foreign keys as you browse.
 							</p>
 							<ul class="cl-list">
 								<li class="cl-item" data-tag="sqlite">
 									<span class="cl-tag tag-sqlite mono">SQLITE</span>
 									<div>
-										<strong>Multi-runtime SSH SQLite (<code>auto</code> / <code>bun</code> / <code>python3</code> / <code>sqlite3</code>)</strong>
-										— Runs over one persistent SSH pipe without writing files remotely, auto-detecting
-										<code>bun</code> &rarr; <code>python3</code> (stdlib <code>sqlite3</code> with parallel queries &amp;
-										<code>conn.interrupt()</code> cancel) &rarr; <code>sqlite3</code> CLI (<code>&gt;= 3.33</code>), with
-										an explicit user-confirmed <strong>Install Bun</strong> fallback when missing.
+										<strong>SQLite over SSH without installing Bun</strong> &mdash; Automatically uses <code>bun</code>,
+										<code>python3</code>, or <code>sqlite3</code> already on the server over one SSH connection, writing
+										no files remotely. Offers a confirmed <strong>Install Bun</strong> option if none of them is
+										available.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="sqlite">
 									<span class="cl-tag tag-sqlite mono">SQLITE</span>
 									<div>
-										<strong>Serverless SQLite: Turso / libSQL &amp; Cloudflare D1</strong> — Zero-dependency native
-										<code>fetch()</code> adapters: Turso speaks Hrana v2 (<code>/v2/pipeline</code>, Bearer auth,
-										<code>PRAGMA query_only</code> in RO mode, atomic conditional <code>batch</code> transactions), and
-										Cloudflare D1 speaks the D1 REST API.
+										<strong>Turso and Cloudflare D1 support</strong> &mdash; Connect directly to Turso/libSQL and
+										Cloudflare D1 databases, with read-only enforcement, transactional commits, query cancellation, and
+										masked tokens.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Passive ID-signature &amp; PK-verified FK learning</strong> — Fingerprints UUID, ULID,
-										delimited (<code>usr_...</code>), delimiterless (<code>u...</code>), and opaque IDs from already-loaded
-										browse/query rows (zero upfront scans), verifies candidates via batched PK-index lookups, and lights up
-										<code>LEARNED</code> foreign keys live via SSE with provenance tooltips and Save/Dismiss.
+										<strong>Learned foreign keys</strong> &mdash; Learns undeclared foreign keys from browsed and queried
+										rows without scanning the database up front, verifies matches against primary keys, and marks columns
+										with match counts and Save or Dismiss actions.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Upgraded schema FK inference</strong> — Handles irregular plurals and unique single-PK
-										column-name matches (<code>course_id &rarr; courses.course_id</code>) with SQL type-family checks.
+										<strong>Broader schema foreign-key inference</strong> &mdash; Recognizes irregular plural table names
+										and matching single-column primary keys across compatible column types.
 									</div>
 								</li>
 							</ul>
@@ -1502,47 +765,43 @@
 									</a>
 								</div>
 							</div>
-							<h3 class="cl-headline">Signed macOS Self-Updater, Virtual &amp; Inferred Foreign Keys, &amp; Accurate Postgres Counts</h3>
+							<h3 class="cl-headline">Signed macOS self-updater, virtual foreign keys, and accurate PostgreSQL row counts</h3>
 							<p class="cl-summary">
-								<code>DataDip.app</code> now updates itself securely with Apple Developer ID verification, infers and
-								links undeclared foreign keys across schemas and ER diagrams, and computes exact row counts for small
-								PostgreSQL tables.
+								The macOS app can now update itself with signature verification, infer or save custom foreign keys
+								locally, and show exact row counts for small PostgreSQL tables.
 							</p>
 							<ul class="cl-list">
 								<li class="cl-item" data-tag="macos">
 									<span class="cl-tag tag-macos mono">MACOS</span>
 									<div>
-										<strong>Built-in signed macOS self-updater</strong> — Check manually via
-										<code>DataDip &rarr; Check for Updates&hellip;</code> or passively every 12h (surfacing a subtle
-										<code>Update</code> pill in the top bar); downloads the notarized DMG over HTTPS, verifies Apple
-										Developer ID signature &amp; Team ID via <code>SecStaticCodeCheckValidity</code>, swaps the bundle
-										atomically, and relaunches cleanly.
+										<strong>Signed macOS self-updater</strong> &mdash; Check for updates from the app menu or
+										automatically every 12 hours. Downloads the notarized DMG over HTTPS, verifies the Apple Developer ID
+										signature and team ID, replaces the app, and relaunches.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Automatic FK inference &amp; Virtual Foreign Keys</strong> — Infers undeclared
-										<code>&lt;stem&gt;_id</code> / <code>&lt;stem&gt;Id</code> links across compatible PK types and lets
-										you add or dismiss custom foreign keys locally in <code>connections.ason</code> (even in Read-Only /
-										Production mode), powering hover peeks, reverse-FK counts, SQL results, and ER Diagram edges.
+										<strong>Inferred and virtual foreign keys</strong> &mdash; Infers undeclared <code>_id</code> and
+										<code>Id</code> relationships and lets you add or dismiss custom foreign keys locally without altering
+										the database, including in read-only mode. Works in tables, hover previews, reverse counts, SQL
+										results, and the ER diagram.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="fix">
 									<span class="cl-tag tag-fix mono">FIX</span>
 									<div>
-										<strong>Accurate small-table Postgres counts &amp; clean large estimates</strong> — Probes small
-										readable tables (<code>&lt;= 512 KB</code>, <code>LIMIT 1001</code>) in one batched query for exact
-										counts, marks larger estimates clearly (<code>1,000+</code>, <code>14,100+</code>,
-										<code>1,920,000+</code>), caches schema metadata per adapter, and fixes masked password display.
+										<strong>Accurate PostgreSQL row counts</strong> &mdash; Shows exact counts for small tables and marks
+										larger estimates clearly (such as <code>14,100+</code>). Also speeds up schema browsing and fixes
+										masked password display.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="macos">
 									<span class="cl-tag tag-macos mono">MACOS</span>
 									<div>
-										<strong>Styled Retina DMG installer &amp; baseline alignment polish</strong> — HiDPI
-										drag-to-Applications DMG background with custom volume icon, plus aligned typographic baselines
-										across table headers and UI metadata rows.
+										<strong>Retina DMG installer and alignment polish</strong> &mdash; Added a Retina drag-to-Applications
+										DMG window with a custom volume icon and aligned text baselines across table headers and metadata
+										rows.
 									</div>
 								</li>
 							</ul>
@@ -1563,27 +822,25 @@
 									</a>
 								</div>
 							</div>
-							<h3 class="cl-headline">PostgreSQL TLS Auto-Negotiation (Supabase / RDS / Cloud) &amp; Upgrade Server Refresh</h3>
+							<h3 class="cl-headline">PostgreSQL TLS negotiation and automatic server refresh on upgrade</h3>
 							<p class="cl-summary">
-								Critical hotfix making bare cloud PostgreSQL connection strings work out of the box and ensuring
-								<code>DataDip.app</code> upgrades never stay attached to an older background server.
+								Cloud PostgreSQL connection strings work without extra parameters, and upgrading the macOS app stops any
+								older background server.
 							</p>
 							<ul class="cl-list">
 								<li class="cl-item" data-tag="fix">
 									<span class="cl-tag tag-fix mono">FIX</span>
 									<div>
-										<strong>PostgreSQL defaults to <code>sslmode=prefer</code></strong> — Matches <code>libpq</code> by
-										sending PostgreSQL <code>SSLRequest</code> when no <code>sslmode</code>/<code>ssl</code> param is set:
-										negotiates TLS automatically on Supabase, RDS, Neon, and Render while falling back to plaintext for
-										local non-SSL servers.
+										<strong>Automatic PostgreSQL TLS</strong> &mdash; Connection URLs without an explicit SSL setting now
+										negotiate TLS on Supabase, RDS, Neon, and Render, and fall back to plaintext on local servers without
+										TLS.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="macos">
 									<span class="cl-tag tag-macos mono">MACOS</span>
 									<div>
-										<strong>Auto-restart stale background servers on upgrade</strong> — <code>DataDip.app</code> checks
-										<code>/api/health</code> version against its bundle before joining an existing server, stopping older
-										background versions automatically.
+										<strong>Restart older background servers on upgrade</strong> &mdash; Opening a newly upgraded macOS
+										app detects an older background server and restarts it automatically.
 									</div>
 								</li>
 							</ul>
@@ -1604,97 +861,93 @@
 									</a>
 								</div>
 							</div>
-							<h3 class="cl-headline">ER Diagram, 1-Key Column Profiling, Workspaces, &amp; Locked Production Guardrails</h3>
+							<h3 class="cl-headline">ER diagram, column profiling, workspaces, and production write locks</h3>
 							<p class="cl-summary">
-								Ten major upgrades for investigating schemas visually, organizing multi-client databases, locking down
-								production replicas, and inspecting SQLite internals.
+								Visual schema diagrams, one-key column stats, connection workspaces, permanent read-only locks, and
+								SQLite maintenance tools.
 							</p>
 							<ul class="cl-list">
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Interactive Schema / ER Diagram</strong> — Pure-SVG pan/zoom table graph
-										(<code>/c/:id/er</code>) with draggable cards, PK/FK dots, Bezier FK curves, hover neighborhood
-										highlighting, search, and click-to-browse.
+										<strong>Interactive ER diagram</strong> &mdash; Pan and zoom across all tables and foreign-key links,
+										drag table cards, highlight connected tables on hover, search tables or columns, and click any table
+										to open it.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>One-keystroke column profiling (<kbd>p</kbd>)</strong> — Press <kbd>p</kbd> or click
-										<code>&#931;</code> in any column header for null %, distinct count, min/max, and top-10 proportional
-										bars that filter the table on click (SQLite &amp; PostgreSQL).
+										<strong>One-key column profiling (<kbd>p</kbd>)</strong> &mdash; Press <kbd>p</kbd> or click
+										<code>&#931;</code> in a column header to see null rate, distinct count, min and max, and the top 10
+										values; click any value to filter the table.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="sql">
 									<span class="cl-tag tag-sql mono">SQL</span>
 									<div>
-										<strong>Cross-connection searchable query history</strong> — Search executed SQL live across
-										<strong>This DB</strong> or <strong>All DBs</strong> in the Console History drawer with source DB
-										badges.
+										<strong>Searchable query history across databases</strong> &mdash; Search past SQL queries live in
+										the console history drawer across the current database or all databases.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="safety">
 									<span class="cl-tag tag-safety mono">SAFETY</span>
 									<div>
-										<strong>Enforceable <code>alwaysReadOnly</code> lock</strong> — Lock production read replicas
-										permanently Read-Only: hides Write controls (<code>LOCKED RO</code> pill) and blocks RW arming on the
-										server (HTTP 403).
+										<strong>Permanent read-only lock</strong> &mdash; Lock read replicas permanently as read-only, hiding
+										write controls and blocking write mode on the server.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="safety">
 									<span class="cl-tag tag-safety mono">SAFETY</span>
 									<div>
-										<strong>Target-bound production write approval</strong> — Arming Read-Write on Production requires
-										typing the exact database name and automatically re-locks when switching databases or after 10 min
-										idle.
+										<strong>Production write confirmation</strong> &mdash; Enabling edits on a production database
+										requires typing the database name and relocks automatically after 10 minutes idle or when switching
+										databases.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Client workspaces — folders, tags, &amp; color-coding</strong> — Organize connections into
-										named groups with <code>#tags</code> and color accents across Home, connection switcher, window title,
-										and <kbd>&#8984;K</kbd> Omnibar.
+										<strong>Workspaces with folders, tags, and colors</strong> &mdash; Group connections into named
+										workspaces with tags and color accents across the home screen, connection switcher, window title, and
+										<kbd>&#8984;K</kbd> search.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong><code>~/.ssh/config</code> host alias picker</strong> — Parses concrete <code>Host</code>
-										entries (including <code>Include</code> globs, skipping wildcards) to autofill host, user, and port in
-										Connection and Auto-Discover modals.
+										<strong>SSH config host picker</strong> &mdash; Reads hosts from <code>~/.ssh/config</code>
+										(including <code>Include</code> files) to fill in host, user, and port when adding or discovering SSH
+										connections.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Teammate-shareable slug links</strong> — Click <strong>Share</strong> to copy
-										<code>/c/&lt;db-slug&gt;/...</code> URLs resolved by connection name instead of per-machine IDs.
+										<strong>Shareable view links</strong> &mdash; Click <strong>Share</strong> to copy a link resolved by
+										connection name so teammates with the same connection open the same view.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Duplicate Row &amp; transactional CSV/JSON Import</strong> — Duplicate any row in Read-Write
-										mode or import CSV/JSON files/paste with column mapping and 5-row preview in a single transaction.
+										<strong>Duplicate row and CSV/JSON import</strong> &mdash; Duplicate any row in edit mode, or import
+										CSV and JSON data with column mapping and a 5-row preview in one transaction.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="sqlite">
 									<span class="cl-tag tag-sqlite mono">SQLITE</span>
 									<div>
-										<strong>SQLite internals, Triggers, FTS5 grouping, &amp; Apple discovery</strong> — Triggers in Schema
-										view, collapsible <strong>Internal / FTS5</strong> shadow tables, Database Info &amp; PRAGMA/WAL
-										Inspector with RW-gated Checkpoint &amp; <code>VACUUM</code>, plus one-click <strong>iOS
-										Simulators</strong> &amp; <strong>macOS App Containers</strong> discovery.
+										<strong>SQLite triggers, WAL tools, and Apple simulator discovery</strong> &mdash; View triggers in
+										the schema tab, collapse internal and FTS5 tables, inspect WAL size and run checkpoint or
+										<code>VACUUM</code>, and discover databases in iOS simulators and macOS app containers.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>In-app What&apos;s New &amp; Changelog modal</strong> — Unseen-release indicator on the top-bar
-										version pill, <kbd>&#8984;K</kbd> command, and <em>DataDip &rarr; What&apos;s New (Changelog)&hellip;</em>
-										in <code>DataDip.app</code>.
+										<strong>In-app changelog</strong> &mdash; Read release notes from the version number in the top bar,
+										via <kbd>&#8984;K</kbd>, or from the macOS app menu.
 									</div>
 								</li>
 							</ul>
@@ -1713,50 +966,51 @@
 									</a>
 								</div>
 							</div>
-							<h3 class="cl-headline">Initial Signed &amp; Apple-Notarized Release for SQLite &amp; PostgreSQL</h3>
+							<h3 class="cl-headline">Initial macOS and Linux release for SQLite and PostgreSQL</h3>
 							<p class="cl-summary">
-								Fast, keyboard-first database browser, foreign-key navigator, and parallel SQL console packaged as a
-								self-contained macOS WKWebView app with zero Electron.
+								Keyboard-first database browser, foreign-key navigator, and parallel SQL console as a native macOS app or
+								local web server.
 							</p>
 							<ul class="cl-list">
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>SQLite &amp; PostgreSQL engines</strong> — Local SQLite (<code>bun:sqlite</code>), multiplexed
-										SSH SQLite, native PostgreSQL via <code>Bun.SQL</code> (one-paste <code>DATABASE_URL</code>), and
-										OpenSSH TCP port forwarding with in-app <code>SSH_ASKPASS</code> prompts.
+										<strong>SQLite and PostgreSQL connections</strong> &mdash; Connect to local SQLite files, SQLite over
+										SSH, PostgreSQL by pasting a connection URL, and PostgreSQL over SSH tunnels with in-app password and
+										passphrase prompts.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="new">
 									<span class="cl-tag tag-new mono">NEW</span>
 									<div>
-										<strong>Web-native FK navigation &amp; Omnibar ID search</strong> — Hover FK peeks, click-to-jump
-										links, <kbd>Space</kbd> Row Inspector with reverse-FK counts, Back/Forward history, and
+										<strong>Foreign-key navigation and ID search</strong> &mdash; Hover previews, clickable foreign-key
+										links, <kbd>Space</kbd> row inspector with reverse-link counts, back and forward history, and
 										<kbd>&#8984;K</kbd> cross-table ID search.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="sql">
 									<span class="cl-tag tag-sql mono">SQL</span>
 									<div>
-										<strong>Parallel cancellable SQL Consoles &amp; full exports</strong> — CodeMirror 6 tabbed/split
-										consoles, autocomplete, <code>EXPLAIN</code>, clickable FK results, real query cancellation
-										(<kbd>&#8984;.</kbd>), column resize/freeze, and 100k-row CSV/TSV/JSON/Markdown/SQL exports.
+										<strong>Parallel SQL consoles and exports</strong> &mdash; Tabbed and split SQL editors with
+										autocomplete, <code>EXPLAIN</code>, clickable foreign keys in results, query cancellation
+										(<kbd>&#8984;.</kbd>), column resize and freeze, and exports up to 100,000 rows in CSV, TSV, JSON,
+										Markdown, or SQL.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="safety">
 									<span class="cl-tag tag-safety mono">SAFETY</span>
 									<div>
-										<strong>Read-Only defaults &amp; Production guardrails</strong> — Driver-level Read-Only enforcement,
-										crimson Production bar with 10-minute auto-relock, staged inline edits with SQL preview, and
-										destructive SQL confirmation.
+										<strong>Read-only default and production guardrails</strong> &mdash; Connections open read-only,
+										production databases show a red banner with a 10-minute auto-relock, inline edits preview exact SQL
+										before commit, and destructive SQL requires confirmation.
 									</div>
 								</li>
 								<li class="cl-item" data-tag="macos">
 									<span class="cl-tag tag-macos mono">MACOS</span>
 									<div>
-										<strong>Self-contained signed &amp; notarized <code>DataDip.app</code></strong> — Zero external
-										dependencies, Finder double-click, Dock drop, <kbd>&#8984;O</kbd>, <code>datadip ./app.db</code> CLI,
-										and live <code>.db</code>/<code>-wal</code> auto-refresh.
+										<strong>Signed and notarized macOS app</strong> &mdash; Standalone <code>DataDip.app</code> with
+										Finder double-click, Dock drop, <kbd>&#8984;O</kbd>, the <code>datadip</code> command-line tool, and
+										live refresh when local SQLite files change.
 									</div>
 								</li>
 							</ul>
@@ -1769,62 +1023,43 @@
 			<section id="security" class="section alt-bg">
 				<div class="container">
 					<div class="section-head">
-						<h2>Security &amp; Trust Model</h2>
-						<p>
-							Pointing a new tool at production SSH and database credentials deserves plain answers, not hand-waving.
-						</p>
+						<h2>Security</h2>
+						<p>How DataDip handles your connections, credentials, and updates.</p>
 					</div>
 
 					<div class="install-grid">
 						<div class="install-card">
-							<div class="install-head">
-								<span class="badge ok">Local-First</span>
-								<h3>100% Local Server, Zero Telemetry</h3>
-							</div>
+							<h3>Local server, no telemetry</h3>
 							<p>
-								DataDip runs a local HTTP server bound strictly to <code>127.0.0.1</code>. There are no accounts, no
-								cloud sync, no analytics, no cookies, and zero outbound network calls except the databases you connect
-								to and optional GitHub Releases update checks.
+								DataDip runs locally on <code>127.0.0.1</code> with no accounts, cloud sync, analytics, or cookies. The
+								only outbound connections are to the databases you open and optional update checks on GitHub Releases.
 							</p>
 						</div>
 
 						<div class="install-card">
-							<div class="install-head">
-								<span class="badge accent">SSH Transparency</span>
-								<h3>What Runs on Remote Hosts</h3>
-							</div>
+							<h3>What runs on remote hosts</h3>
 							<p>
-								Nothing is written to disk on remote servers. PostgreSQL over SSH uses standard OpenSSH TCP forwarding
-								(<code>ssh -N -L</code>). SQLite over SSH streams an ephemeral worker over one <code>ssh -T</code> stdin
-								pipe using remote <code>bun</code>, <code>python3</code> (stdlib <code>sqlite3</code>), or
-								<code>sqlite3</code> CLI. Remote Bun installation never runs unless you explicitly click to confirm.
+								DataDip writes no files to remote servers. PostgreSQL over SSH uses standard SSH port forwarding. SQLite
+								over SSH runs a short-lived script over a single SSH pipe using Bun, Python, or <code>sqlite3</code>
+								already on the host. Bun is never installed remotely unless you confirm it.
 							</p>
 						</div>
 
 						<div class="install-card">
-							<div class="install-head">
-								<span class="badge accent">Credentials</span>
-								<h3>In-Memory <code>SSH_ASKPASS</code> &amp; Local Config</h3>
-							</div>
+							<h3>Credentials and local config</h3>
 							<p>
-								SSH key passphrases, passwords, 2FA codes, and unknown host-key confirmations are answered in memory via
-								an authenticated per-process localhost callback and are never logged or persisted. Saved database URLs
-								and tokens stay solely on your machine in <code>~/.datadip/data/connections.ason</code> and are masked
-								across the UI.
+								SSH passphrases, passwords, 2FA codes, and host-key prompts stay in memory and are never logged or saved
+								to disk. Saved connection URLs and tokens live on your machine in
+								<code>~/.datadip/data/connections.ason</code> and stay masked in the interface.
 							</p>
 						</div>
 
 						<div class="install-card">
-							<div class="install-head">
-								<span class="badge ok">Signed &amp; Verified</span>
-								<h3>Read-Only Default &amp; Apple-Verified Updates</h3>
-							</div>
+							<h3>Read-only default and verified updates</h3>
 							<p>
-								Every connection opens read-only at the engine level (<code>readonly: true</code>,
-								<code>BEGIN READ ONLY</code>, or <code>PRAGMA query_only = ON</code>). <code>DataDip.app</code> is
-								Developer ID signed, Apple notarized, and verifies every self-update with
-								<code>SecStaticCodeCheckValidity</code> against Apple Developer ID cert OIDs and matching Team ID before
-								replacing the bundle.
+								Every connection opens read-only at the database driver level. <code>DataDip.app</code> is signed with an
+								Apple Developer ID, notarized by Apple, and checks both the Developer ID signature and team ID of every
+								update before replacing the app.
 							</p>
 						</div>
 					</div>
@@ -1836,19 +1071,15 @@
 				<div class="container">
 					<div class="section-head">
 						<h2>Get DataDip v0.5.0</h2>
-						<p>Self-contained macOS app with zero dependencies, or run from source on macOS and Linux.</p>
+						<p>Download the standalone macOS app, or build from source on macOS and Linux.</p>
 					</div>
 
 					<div class="install-grid">
 						<div class="install-card featured">
-							<div class="install-head">
-								<span class="badge ok">Recommended &middot; macOS 13.3+</span>
-								<h3>macOS App (Apple Silicon)</h3>
-							</div>
+							<h3>macOS app (Apple Silicon)</h3>
 							<p>
-								Self-contained <code>DataDip.app</code> bundling the native <code>WKWebView</code> shell, compiled
-								Bun server, and signed in-app self-updater. No git clone, no Bun install, and no Xcode needed. Signed
-								with Developer ID and notarized by Apple.
+								Requires macOS 13.3 or later on Apple Silicon. Standalone <code>DataDip.app</code> with a built-in
+								self-updater, signed with an Apple Developer ID and notarized by Apple. No Bun or Xcode install needed.
 							</p>
 
 							<a class="btn primary lg full" href="./downloads/DataDip-0.5.0-arm64.dmg" download>
@@ -1873,20 +1104,17 @@
 
 							<p class="install-foot">
 								Drag <code>DataDip.app</code> into <code>/Applications</code>. Use
-								<strong>DataDip &rarr; Install 'datadip' CLI&hellip;</strong> to enable
-								<code>datadip ./app.db</code> in your terminal, or review our
-								<a href="#security">Security &amp; Trust Model</a>.
+								<strong>DataDip &rarr; Install &apos;datadip&apos; CLI&hellip;</strong> to run
+								<code>datadip ./app.db</code> from your terminal, or read the
+								<a href="#security">security details</a>.
 							</p>
 						</div>
 
 						<div class="install-card">
-							<div class="install-head">
-								<span class="badge accent">macOS &amp; Linux</span>
-								<h3>Build &amp; Run from Source</h3>
-							</div>
+							<h3>Build and run from source</h3>
 							<p>
-								Runs as a local HTTP server (<code>127.0.0.1:4747</code>) in any browser, plus builds
-								<code>~/Applications/DataDip.app</code> on macOS if <code>swiftc</code> is installed.
+								Runs as a local web app on <code>127.0.0.1:4747</code> in any browser on macOS and Linux, and also builds
+								<code>~/Applications/DataDip.app</code> on macOS when the Swift compiler is installed.
 							</p>
 
 							<div class="code-block">
@@ -1916,9 +1144,8 @@ datadip stop         # stop background server</code></pre>
 							</div>
 
 							<p class="install-foot">
-								<code>./install</code> installs Bun if missing, builds the web client, links
-								<code>~/.local/bin/datadip</code>, and stores local config &amp; history in
-								<code>~/.datadip/data</code>.
+								<code>./install</code> installs Bun if needed, builds the web client, links
+								<code>~/.local/bin/datadip</code>, and stores local data in <code>~/.datadip/data</code>.
 							</p>
 						</div>
 					</div>
@@ -1934,9 +1161,7 @@ datadip stop         # stop background server</code></pre>
 					<span class="sep">&middot;</span>
 					<span>v0.5.0</span>
 					<span class="sep">&middot;</span>
-					<span>MIT License</span>
-					<span class="sep">&middot;</span>
-					<span>Zero cookies, zero analytics</span>
+					<span>No cookies or analytics</span>
 				</div>
 				<div class="footer-right">
 					<a href="#security">Security</a>
