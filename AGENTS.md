@@ -106,6 +106,11 @@ checkboxes, or icon buttons, keep `align-items: baseline` on the flex
 container and put `align-self: center` on the non-text graphics/controls
 (and inside pill tags containing an icon, use `align-items: baseline`
 with `svg { align-self: center }` so the tag exports its text baseline).
+Never apply `align-items: baseline` to a fixed-`height` flex container
+without symmetric vertical padding or a matching `line-height` (such as a
+single-label `height: 22px` toolbar pill), because CSS Flexbox pins
+baseline-aligned items to the top of the cross-axis instead of centering
+them vertically.
 
 Always use `isPrimaryMod(e)` (`src/lib/shortcuts.ts`) rather than
 `e.metaKey || e.ctrlKey` for app shortcuts so macOS Emacs editing keys
