@@ -1046,7 +1046,8 @@ export function TableView(props: {
 					<button
 						type="button"
 						class={['tab-btn', { active: props.route.tab === 'data' }]}
-						title={`Data view (${modKeyLabel('1')})`}
+						data-tip="Data view"
+						data-tip-kbd={modKeyLabel('1')}
 						onClick={() => updateRoute({ tab: 'data' }, false)}
 					>
 						Data
@@ -1054,7 +1055,8 @@ export function TableView(props: {
 					<button
 						type="button"
 						class={['tab-btn', { active: props.route.tab === 'schema' }]}
-						title={`Schema view (${modKeyLabel('2')})`}
+						data-tip="Schema view"
+						data-tip-kbd={modKeyLabel('2')}
 						onClick={() => updateRoute({ tab: 'schema' }, false)}
 					>
 						Schema
@@ -1074,12 +1076,7 @@ export function TableView(props: {
 				</button>
 
 				<Show when={props.onOpenAnalytics}>
-					<button
-						type="button"
-						class="btn sm"
-						title={`Open Product Analytics & Graphs for ${props.route.table}`}
-						onClick={() => props.onOpenAnalytics?.(props.route.table)}
-					>
+					<button type="button" class="btn sm" onClick={() => props.onOpenAnalytics?.(props.route.table)}>
 						<IconChart />
 						Analyze
 					</button>
@@ -1116,7 +1113,7 @@ export function TableView(props: {
 						type="button"
 						class={['btn sm', { 'active-toggle': lensesEnabled() }]}
 						aria-pressed={lensesEnabled() ? 'true' : 'false'}
-						title="Auto-decode Unix timestamps (ms/sec/µs/ns) and time-bearing IDs (Crockford tid, UUIDv7, ULID, KSUID, ObjectId)"
+						data-tip="Auto-decode timestamps and time-bearing IDs"
 						onClick={() => setLensesEnabled((v) => !v)}
 					>
 						<IconClock />
@@ -1141,7 +1138,7 @@ export function TableView(props: {
 						type="button"
 						class={['btn sm', { 'active-toggle': freezeFirst() }]}
 						aria-pressed={freezeFirst() ? 'true' : 'false'}
-						title="Pin the first data column while scrolling horizontally"
+						data-tip="Pin the first column while scrolling horizontally"
 						onClick={() => setFreezeFirst((v) => !v)}
 					>
 						Freeze 1st
@@ -1152,7 +1149,7 @@ export function TableView(props: {
 							type="button"
 							class={['btn sm', { 'active-toggle': liveWatch() }]}
 							aria-pressed={liveWatch() ? 'true' : 'false'}
-							title="Auto-refresh when the local SQLite .db or -wal file changes"
+							data-tip="Auto-refresh when local SQLite .db or -wal changes"
 							onClick={() => setLiveWatch((v) => !v)}
 						>
 							<Show when={liveWatch()}>
@@ -1299,7 +1296,8 @@ export function TableView(props: {
 							props.onSchemaChanged()
 						}}
 						aria-label={isNativeApp() ? `Refresh rows (r or ${modKeyLabel('R')})` : 'Refresh rows (r)'}
-						title={isNativeApp() ? `Refresh rows (r or ${modKeyLabel('R')})` : 'Refresh rows (r)'}
+						data-tip="Refresh rows"
+						data-tip-kbd={isNativeApp() ? `r / ${modKeyLabel('R')}` : 'r'}
 					>
 						<IconRefresh />
 					</button>
@@ -1402,7 +1400,13 @@ export function TableView(props: {
 
 					<div style="flex:1" />
 					<div class="popover-anchor">
-						<button type="button" class="btn sm" title="Keyboard shortcuts (?)" onClick={() => setShowKeys((v) => !v)}>
+						<button
+							type="button"
+							class="btn sm"
+							data-tip="Keyboard shortcuts"
+							data-tip-kbd="?"
+							onClick={() => setShowKeys((v) => !v)}
+						>
 							?
 						</button>
 						<Show when={showKeys()}>
@@ -1468,11 +1472,12 @@ export function TableView(props: {
 																					'fk',
 																					{ virtual: f().source === 'virtual', inferred: f().source === 'inferred' },
 																				]}
-																				title={
+																				data-tip={
 																					f().source === 'virtual'
-																						? `Virtual FK → ${f().toTable}.${f().toColumn} (configured in DataDip)`
+																						? `Virtual FK → ${f().toTable}.${f().toColumn}`
 																						: f().source === 'inferred'
-																							? `${f().inferenceReason ?? `Auto-inferred FK → ${f().toTable}.${f().toColumn}`} (click link icon to save or dismiss)`
+																							? (f().inferenceReason ??
+																								`Auto-inferred FK → ${f().toTable}.${f().toColumn}`)
 																							: `Foreign key → ${f().toTable}.${f().toColumn}`
 																				}
 																			>
@@ -1492,7 +1497,7 @@ export function TableView(props: {
 																				<button
 																					type="button"
 																					class={['th-lens-pill', { active: l().mode !== 'raw' }]}
-																					title={`Lens: ${meta().label} (${l().mode}). Click to change display or format.`}
+																					data-tip={`Lens: ${meta().label} (${l().mode}). Click to change display or format.`}
 																					onClick={(e) => {
 																						e.stopPropagation()
 																						const rect = e.currentTarget.getBoundingClientRect()
@@ -1513,7 +1518,7 @@ export function TableView(props: {
 																		<button
 																			type="button"
 																			class="th-profile-btn"
-																			title={`Configure lens for ${colName} (timestamps and IDs)`}
+																			data-tip={`Configure lens for ${colName} (timestamps and IDs)`}
 																			aria-label={`Configure lens for ${colName}`}
 																			onClick={(e) => {
 																				e.stopPropagation()
@@ -1531,10 +1536,8 @@ export function TableView(props: {
 																	<button
 																		type="button"
 																		class="th-profile-btn"
-																		title={
-																			fk()
-																				? `Manage virtual foreign key for ${colName}`
-																				: `Link ${colName} as virtual foreign key`
+																		data-tip={
+																			fk() ? `Manage foreign key for ${colName}` : `Link ${colName} as virtual FK`
 																		}
 																		aria-label={`Configure foreign key for ${colName}`}
 																		onClick={(e) => {
@@ -1547,7 +1550,8 @@ export function TableView(props: {
 																	<button
 																		type="button"
 																		class="th-profile-btn"
-																		title={`Profile ${colName} (p)`}
+																		data-tip={`Profile ${colName}`}
+																		data-tip-kbd="p"
 																		aria-label={`Profile ${colName}`}
 																		onClick={(e) => {
 																			e.stopPropagation()
@@ -1560,7 +1564,7 @@ export function TableView(props: {
 															</div>
 															<span
 																class="col-resizer"
-																title="Drag to resize · Double-click to auto-fit"
+																data-tip="Drag to resize · Double-click to auto-fit"
 																onMouseDown={(e) => startColResize(e, colName)}
 																onDblClick={(e) => autoFitColumn(e, colName)}
 															/>
@@ -1647,11 +1651,6 @@ export function TableView(props: {
 																					<button
 																						type="button"
 																						class="fk-link"
-																						title={
-																							decoded()
-																								? `${decoded()!.formatLabel}: ${decoded()!.utc} UTC (${decoded()!.relative})`
-																								: undefined
-																						}
 																						onMouseEnter={(e) => startFkPeek(e, fk()!, val())}
 																						onMouseLeave={cancelFkPeek}
 																						onClick={(e) => {
@@ -1902,7 +1901,7 @@ export function TableView(props: {
 													</span>
 													<span
 														class={['tag', { virtual: fk.source === 'virtual', inferred: fk.source === 'inferred' }]}
-														title={fk.inferenceReason}
+														data-tip={fk.inferenceReason || undefined}
 													>
 														{fk.source === 'virtual'
 															? 'VIRTUAL'
@@ -1917,7 +1916,7 @@ export function TableView(props: {
 													<button
 														type="button"
 														class="icon-btn ghost ref-card-del"
-														title="Remove virtual foreign key"
+														data-tip="Remove virtual foreign key"
 														aria-label={`Remove virtual FK ${fk.fromColumn} to ${fk.toTable}.${fk.toColumn}`}
 														onClick={() => void removeVirtualFk(ts().name, fk.fromColumn, fk.toTable, fk.toColumn)}
 													>
@@ -1928,7 +1927,7 @@ export function TableView(props: {
 													<button
 														type="button"
 														class="icon-btn ghost ref-card-del"
-														title="Dismiss auto-inferred foreign key"
+														data-tip="Dismiss inferred foreign key"
 														aria-label={`Dismiss inferred FK on ${fk.fromColumn}`}
 														onClick={() => void dismissInferredFk(ts().name, fk.fromColumn)}
 													>
@@ -1975,7 +1974,7 @@ export function TableView(props: {
 															{(src) => (
 																<span
 																	class={['tag', { virtual: src() === 'virtual', inferred: src() === 'inferred' }]}
-																	title={rfk.inferenceReason}
+																	data-tip={rfk.inferenceReason || undefined}
 																>
 																	{src() === 'virtual' ? 'VIRTUAL' : rfk.inferenceKind === 'data' ? 'LEARNED' : 'AUTO'}
 																</span>
@@ -1988,7 +1987,7 @@ export function TableView(props: {
 													<button
 														type="button"
 														class="icon-btn ghost ref-card-del"
-														title="Remove virtual foreign key"
+														data-tip="Remove virtual foreign key"
 														aria-label={`Remove virtual FK ${rfk.fromTable}.${rfk.fromColumn} to ${ts().name}.${rfk.toColumn}`}
 														onClick={() => void removeVirtualFk(rfk.fromTable, rfk.fromColumn, ts().name, rfk.toColumn)}
 													>
@@ -1999,7 +1998,7 @@ export function TableView(props: {
 													<button
 														type="button"
 														class="icon-btn ghost ref-card-del"
-														title="Dismiss auto-inferred foreign key"
+														data-tip="Dismiss inferred foreign key"
 														aria-label={`Dismiss inferred FK on ${rfk.fromTable}.${rfk.fromColumn}`}
 														onClick={() => void dismissInferredFk(rfk.fromTable, rfk.fromColumn)}
 													>

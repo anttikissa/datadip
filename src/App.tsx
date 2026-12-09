@@ -1007,7 +1007,7 @@ export function App() {
 				<button
 					type="button"
 					class={['version-badge-btn mono', { unseen: hasUnseenChangelog() }]}
-					title={`What's New in DataDip v${APP_VERSION}`}
+					data-tip={`What's New in DataDip v${APP_VERSION}`}
 					aria-label={`What's New in DataDip v${APP_VERSION}`}
 					onClick={openChangelog}
 				>
@@ -1022,7 +1022,7 @@ export function App() {
 						<button
 							type="button"
 							class="version-badge-btn update-badge-btn mono"
-							title={`Update DataDip to v${u().version}`}
+							data-tip={`Update DataDip to v${u().version}`}
 							aria-label={`Update available: DataDip v${u().version}`}
 							onClick={() => {
 								try {
@@ -1045,7 +1045,8 @@ export function App() {
 						class="icon-btn ghost"
 						onClick={() => setSidebarOpen((v) => !v)}
 						aria-label={`Toggle sidebar (${modKeyLabel('B')})`}
-						title={`Toggle sidebar (${modKeyLabel('B')})`}
+						data-tip="Toggle sidebar"
+						data-tip-kbd={modKeyLabel('B')}
 					>
 						<IconSidebar />
 					</button>
@@ -1056,7 +1057,8 @@ export function App() {
 						type="button"
 						onClick={() => window.history.back()}
 						aria-label={`Back (${modKeyLabel('[')})`}
-						title={`Back (${modKeyLabel('[')})`}
+						data-tip="Back"
+						data-tip-kbd={modKeyLabel('[')}
 					>
 						<IconBack />
 					</button>
@@ -1064,7 +1066,8 @@ export function App() {
 						type="button"
 						onClick={() => window.history.forward()}
 						aria-label={`Forward (${modKeyLabel(']')})`}
-						title={`Forward (${modKeyLabel(']')})`}
+						data-tip="Forward"
+						data-tip-kbd={modKeyLabel(']')}
 					>
 						<IconForward />
 					</button>
@@ -1168,7 +1171,8 @@ export function App() {
 						type="button"
 						class="icon-btn ghost"
 						aria-label={isNativeApp() ? `Copy location URL (${modKeyLabel('L')})` : 'Copy location URL'}
-						title={isNativeApp() ? `Copy location URL (${modKeyLabel('L')})` : 'Copy location URL'}
+						data-tip="Copy location URL"
+						data-tip-kbd={isNativeApp() ? modKeyLabel('L') : undefined}
 						onClick={async () => {
 							if (await copyToClipboard(window.location.href)) notify('Copied URL to clipboard', 'ok')
 						}}
@@ -1179,7 +1183,7 @@ export function App() {
 						type="button"
 						class="btn sm"
 						style="height:26px;padding:0 8px;font-size:11.5px"
-						title="Copy teammate-shareable link using the database name instead of your local connection ID"
+						data-tip="Copy teammate link using database name instead of local ID"
 						onClick={() => void copyTeammateLink()}
 					>
 						Share
@@ -1194,18 +1198,12 @@ export function App() {
 						void refreshConnections()
 					}}
 					aria-label={`Open recent databases and tables (${recentsKeyLabel()})`}
-					title={`Open recent databases and tables (${recentsKeyLabel()})`}
 				>
 					<span>Recent</span>
 					<span class="kbd">{recentsKeyLabel()}</span>
 				</button>
 
-				<button
-					type="button"
-					class="omnibar-trigger"
-					onClick={() => setOmnibarOpen(true)}
-					title={`Jump to table, column, console, or ID (${modKeyLabel('K')} or ${modKeyLabel('P')})`}
-				>
+				<button type="button" class="omnibar-trigger" onClick={() => setOmnibarOpen(true)}>
 					<IconSearch />
 					<span>Jump / Find ID</span>
 					<span class="kbd">{modKeyLabel('K')}</span>
@@ -1217,10 +1215,7 @@ export function App() {
 						<Show
 							when={!conn().alwaysReadOnly}
 							fallback={
-								<span
-									class="locked-ro-pill"
-									title="This connection is locked permanently Read-Only in connection settings"
-								>
+								<span class="locked-ro-pill" data-tip="Locked permanently Read-Only in connection settings">
 									<IconLock />
 									LOCKED RO
 								</span>
@@ -1331,7 +1326,7 @@ export function App() {
 						<div class="sidebar-header">
 							<div class="sidebar-conn-row">
 								<div style="min-width:0;flex:1">
-									<div class="sidebar-db-name" title={maskConnectionPath(activeConn()?.path ?? '')}>
+									<div class="sidebar-db-name" data-tip={maskConnectionPath(activeConn()?.path ?? '') || undefined}>
 										<span class="status-dot" />
 										<span class="sidebar-db-name-text">{activeConn()?.name ?? 'Database'}</span>
 									</div>
@@ -1354,7 +1349,7 @@ export function App() {
 									type="button"
 									class="btn sm"
 									style="height:22px;padding:0 6px;font-size:11px"
-									title="Database Info, PRAGMA & WAL Inspector"
+									data-tip="Database Info, PRAGMA & WAL Inspector"
 									onClick={() => setDbInfoOpen(true)}
 								>
 									Info
@@ -1364,7 +1359,8 @@ export function App() {
 									class="icon-btn ghost"
 									style="width:24px;height:24px"
 									aria-label="Refresh schema"
-									title={isNativeApp() ? `Refresh schema (${modKeyLabel('R')})` : 'Refresh schema'}
+									data-tip="Refresh schema"
+									data-tip-kbd={isNativeApp() ? modKeyLabel('R') : undefined}
 									onClick={() => {
 										const id = activeConnId()
 										if (id) void loadConnectionData(id)
@@ -1387,11 +1383,7 @@ export function App() {
 							<div class="sidebar-section-head">
 								<span>Consoles</span>
 								<span style="display:inline-flex;align-items:center;gap:4px">
-									<span
-										class="kbd"
-										style="text-transform:none"
-										title={`Open Console (${modKeyLabel('E')} or ${modKeyLabel('L', true)})`}
-									>
+									<span class="kbd" style="text-transform:none">
 										{modKeyLabel('E')}
 									</span>
 									<button
@@ -1399,7 +1391,8 @@ export function App() {
 										class="icon-btn ghost"
 										style="width:20px;height:20px"
 										aria-label="New console"
-										title={isNativeApp() ? `New Console (${modKeyLabel('T')})` : 'New Console'}
+										data-tip="New console"
+										data-tip-kbd={isNativeApp() ? modKeyLabel('T') : undefined}
 										onClick={() => {
 											const id = activeConnId()
 											if (id) void openOrCreateConsole(id, '-- Write SQL and press Cmd+Enter\n')
@@ -1453,7 +1446,7 @@ export function App() {
 												type="button"
 												class="sidebar-close-btn"
 												aria-label={`Close ${sqlConsole.title}`}
-												title={`Close ${sqlConsole.title}`}
+												data-tip={`Close ${sqlConsole.title}`}
 												onClick={(e) => {
 													e.stopPropagation()
 													requestCloseConsole(sqlConsole)
@@ -1539,7 +1532,7 @@ export function App() {
 											<Show when={t.rowCount !== null}>
 												<span
 													class="sidebar-count"
-													title={t.rowCountEstimated ? 'Estimated row count from PostgreSQL stats' : undefined}
+													data-tip={t.rowCountEstimated ? 'Estimated row count from PostgreSQL stats' : undefined}
 												>
 													{formatRowCount(t.rowCount, t.rowCountEstimated)}
 												</span>
@@ -1590,7 +1583,7 @@ export function App() {
 													<Show when={t.rowCount !== null}>
 														<span
 															class="sidebar-count"
-															title={t.rowCountEstimated ? 'Estimated row count from PostgreSQL stats' : undefined}
+															data-tip={t.rowCountEstimated ? 'Estimated row count from PostgreSQL stats' : undefined}
 														>
 															{formatRowCount(t.rowCount, t.rowCountEstimated)}
 														</span>
@@ -1879,11 +1872,8 @@ export function App() {
 														type="button"
 														class="console-tab-close"
 														aria-label={`Close ${sqlConsole.title}`}
-														title={
-															isNativeApp()
-																? `Close ${sqlConsole.title} (${modKeyLabel('W')})`
-																: `Close ${sqlConsole.title}`
-														}
+														data-tip={`Close ${sqlConsole.title}`}
+														data-tip-kbd={isNativeApp() ? modKeyLabel('W') : undefined}
 														onClick={(e) => {
 															e.stopPropagation()
 															requestCloseConsole(sqlConsole)
@@ -1899,7 +1889,8 @@ export function App() {
 										type="button"
 										class="console-tab-add"
 										aria-label="New console"
-										title={isNativeApp() ? `New Console (${modKeyLabel('T')})` : 'New Console'}
+										data-tip="New console"
+										data-tip-kbd={isNativeApp() ? modKeyLabel('T') : undefined}
 										onClick={() => void openOrCreateConsole(r().connId, '-- Write SQL and press Cmd+Enter\n')}
 									>
 										<IconPlus />

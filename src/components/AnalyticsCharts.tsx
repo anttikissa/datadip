@@ -517,7 +517,7 @@ export function TimeSeriesChart(props: {
 									<button
 										type="button"
 										class={['chart-legend-item', { muted: isHidden() }]}
-										title="Click to toggle · Option/Alt-click to solo"
+										data-tip="Click to toggle · Option/Alt-click to solo"
 										onClick={(e) => toggleSeries(s.key, e.altKey)}
 										onDblClick={() => toggleSeries(s.key, true)}
 									>
@@ -533,7 +533,6 @@ export function TimeSeriesChart(props: {
 						<button
 							type="button"
 							class="btn sm chart-export-btn"
-							title="Download chart as standalone SVG"
 							onClick={() => downloadSvgElement(svgEl, props.exportFilename!)}
 						>
 							Export SVG
@@ -615,7 +614,11 @@ export function FunnelChart(props: {
 													type="button"
 													class="btn sm ghost-btn"
 													style="height:20px;font-size:11px;padding:0 6px"
-													title={step.dropoffSampleActors[0]}
+													data-tip={
+														fmtActor(step.dropoffSampleActors[0]!) !== step.dropoffSampleActors[0]
+															? step.dropoffSampleActors[0]
+															: undefined
+													}
 													onClick={() => props.onInspectActor?.(step.dropoffSampleActors[0]!)}
 												>
 													Inspect drop-off ({fmtActor(step.dropoffSampleActors[0]!)})
@@ -643,7 +646,7 @@ export function FunnelChart(props: {
 															type="button"
 															class="fk-link mono"
 															style="font-size:11px;padding:1px 6px"
-															title={aid}
+															data-tip={fmtActor(aid) !== aid ? aid : undefined}
 															onClick={() => props.onInspectActor?.(aid)}
 														>
 															{fmtActor(aid)}
@@ -770,7 +773,7 @@ export function RetentionMatrix(props: { data: RetentionResponse }) {
 												{(pct, idx) => (
 													<td
 														style={`background:${cellBg(pct)};color:${cellInk(pct) ?? 'inherit'}`}
-														title={
+														data-tip={
 															pct === null
 																? 'Period not yet elapsed'
 																: `${c.counts[idx()]?.toLocaleString()} / ${c.size.toLocaleString()} people (${pct}%)`

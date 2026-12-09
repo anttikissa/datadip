@@ -1043,7 +1043,7 @@ export function AnalyticsView(props: {
 					<button
 						type="button"
 						class="btn sm mono"
-						title="Toggle chart and timeline display timezone between UTC and Local time"
+						data-tip="Switch chart and timeline timezone (UTC / Local)"
 						onClick={toggleTz}
 					>
 						{tz() === 'utc' ? 'UTC' : 'Local'}
@@ -1100,7 +1100,7 @@ export function AnalyticsView(props: {
 					<button
 						type="button"
 						class="btn sm"
-						title="Open the exact SQL query in a Console tab"
+						data-tip="Open this query in SQL Console"
 						onClick={() => props.onOpenInSql(currentGeneratedSql())}
 					>
 						<IconSql />
@@ -1112,7 +1112,6 @@ export function AnalyticsView(props: {
 					<button
 						type="button"
 						class="btn sm danger"
-						title="Cancel running analytics query"
 						onClick={() => {
 							cancelActiveQuery()
 							setTrendsLoading(false)
@@ -1130,7 +1129,7 @@ export function AnalyticsView(props: {
 					type="button"
 					class="icon-btn ghost"
 					style="width:26px;height:26px"
-					title="Refresh analytics"
+					data-tip="Refresh analytics"
 					aria-label="Refresh analytics"
 					onClick={() => setRefreshTick((n) => n + 1)}
 				>
@@ -1163,7 +1162,7 @@ export function AnalyticsView(props: {
 					<select
 						class="select sm mono"
 						style="width:auto"
-						title="Timestamp unit"
+						data-tip="Timestamp unit"
 						aria-label="Timestamp format"
 						value={timeFormat()}
 						onChange={(e) => setTimeFormat(e.currentTarget.value as TimeColumnFormat)}
@@ -1239,7 +1238,7 @@ export function AnalyticsView(props: {
 						<button
 							type="button"
 							class={['btn sm', { 'active-toggle': signedInOnly() }]}
-							title={`Exclude anonymous rows where ${detection()!.userIdColumn} IS NULL (hides anonymous visitors and bot scanners)`}
+							data-tip={`Exclude rows where ${detection()!.userIdColumn} IS NULL`}
 							onClick={() => {
 								const next = !signedInOnly()
 								setSignedInOnly(next)
@@ -1258,7 +1257,7 @@ export function AnalyticsView(props: {
 						<button
 							type="button"
 							class={['btn sm', { 'active-toggle': excludeAdmin() }]}
-							title={
+							data-tip={
 								detection()?.userDirectory?.adminColumn
 									? `Exclude admin users (${detection()!.userDirectory!.table}.${detection()!.userDirectory!.adminColumn} = 1)${detection()?.adminColumn ? ` and ${detection()!.adminColumn} IS NOT NULL` : ''}`
 									: `Exclude rows where ${detection()!.adminColumn} IS NOT NULL`
@@ -1278,7 +1277,7 @@ export function AnalyticsView(props: {
 						<button
 							type="button"
 							class={['btn sm', { 'active-toggle': excludeTestUsers() }]}
-							title={`Exclude test users where ${detection()!.userDirectory!.table}.${detection()!.userDirectory!.testColumn} = 1`}
+							data-tip={`Exclude test users (${detection()!.userDirectory!.table}.${detection()!.userDirectory!.testColumn} = 1)`}
 							onClick={() => setExcludeTestUsers((v) => !v)}
 						>
 							Exclude test
@@ -1296,7 +1295,7 @@ export function AnalyticsView(props: {
 							<button
 								type="button"
 								class={['btn sm', { 'active-toggle': excludedActors().length > 0 }]}
-								title="Exclude specific test, internal, or noisy users across all analytics views (saved per connection)"
+								data-tip="Hide specific internal or noisy people (saved per connection)"
 								onClick={() => setShowExcludePopover((v) => !v)}
 							>
 								Exclude people
@@ -1409,7 +1408,7 @@ export function AnalyticsView(props: {
 						<button
 							type="button"
 							class={['btn sm', { 'active-toggle': normalizeUrls() }]}
-							title="Collapse dynamic IDs and query strings in HTTP route events (e.g. /api/chats/:id)"
+							data-tip="Collapse dynamic IDs in routes (e.g. /api/chats/:id)"
 							onClick={() => setNormalizeUrls((v) => !v)}
 						>
 							Normalize URLs
@@ -1420,7 +1419,7 @@ export function AnalyticsView(props: {
 						<button
 							type="button"
 							class={['btn sm', { 'active-toggle': errorsOnly() }]}
-							title={`Only include rows where ${statusColumn()} >= 400`}
+							data-tip={`Only rows where ${statusColumn()} >= 400`}
 							onClick={() => setErrorsOnly((v) => !v)}
 						>
 							Errors ≥ 400
@@ -1931,7 +1930,7 @@ export function AnalyticsView(props: {
 										<button
 											type="button"
 											class={['btn sm', { 'active-toggle': stitchIdentity() }]}
-											title="Link anonymous visitor_id events to authenticated user_id when they co-occur (essential for signup funnels)"
+											data-tip="Link anonymous visitor_id events to user_id when they co-occur"
 											onClick={() => setStitchIdentity((v) => !v)}
 										>
 											Stitch visitor → user
@@ -2249,7 +2248,7 @@ export function AnalyticsView(props: {
 														</Show>
 														<Show when={decodedId()}>
 															{(d) => (
-																<span title={`${d().formatLabel}: ${d().utc} UTC`}>· created {d().shortDate}</span>
+																<span data-tip={`${d().formatLabel}: ${d().utc} UTC`}>· created {d().shortDate}</span>
 															)}
 														</Show>
 													</div>
@@ -2275,7 +2274,7 @@ export function AnalyticsView(props: {
 										</strong>
 										<Show when={selectedActorId() ? autoDecodeSingleValue(selectedActorId(), 'user_id') : null}>
 											{(d) => (
-												<span class="tag mono" title={`Decoded ${d().formatLabel} creation timestamp`}>
+												<span class="tag mono">
 													{d().shortTag} · {d().utc} UTC ({d().relative})
 												</span>
 											)}
@@ -2286,7 +2285,7 @@ export function AnalyticsView(props: {
 											<button
 												type="button"
 												class="btn sm"
-												title="Exclude this person from Trends, Funnels, Retention, and People (saved for this connection)"
+												data-tip="Hide this person from all analytics views (saved per connection)"
 												onClick={() => {
 													const id = selectedActorId()
 													if (!id) return
@@ -2370,7 +2369,10 @@ export function AnalyticsView(props: {
 																	<span class="journey-delta mono">
 																		{deltaSec() !== null ? `+${formatDurationSec(deltaSec())}` : 'start'}
 																	</span>
-																	<span class="journey-ev-name mono" title={ev.rawEvent}>
+																	<span
+																		class="journey-ev-name mono"
+																		data-tip={ev.rawEvent !== ev.event ? ev.rawEvent : undefined}
+																	>
 																		{ev.event}
 																	</span>
 																	<Show when={ev.status !== null}>
@@ -2379,7 +2381,7 @@ export function AnalyticsView(props: {
 																		</span>
 																	</Show>
 																	<Show when={ev.data}>
-																		<span class="journey-data mono" title={ev.data!}>
+																		<span class="journey-data mono" data-tip={ev.data!}>
 																			{ev.data}
 																		</span>
 																	</Show>

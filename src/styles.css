@@ -3649,3 +3649,60 @@ dialog.omnibar-dialog::backdrop {
 	border-bottom: 1px solid var(--border-subtle);
 	background: var(--bg-subtle);
 }
+
+/* Custom App Tooltip (Option 3: matching surface card with hairline border & keycaps) */
+.app-tooltip {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	max-width: 280px;
+	padding: 5px 9px;
+	border-radius: 6px;
+	border: 1px solid var(--border-strong);
+	background: var(--bg-surface);
+	color: var(--ink-primary);
+	box-shadow: var(--shadow-pop);
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 450;
+	line-height: 1.4;
+	white-space: pre-line;
+	pointer-events: none;
+	display: none;
+	align-items: center;
+	gap: 7px;
+	z-index: 9999;
+}
+.app-tooltip:popover-open {
+	display: inline-flex;
+	animation: app-tooltip-in 110ms var(--ease-out);
+}
+.app-tooltip-kbd {
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	line-height: 1;
+	padding: 2px 5px;
+	border-radius: 4px;
+	background: var(--bg-subtle);
+	border: 1px solid var(--border-strong);
+	color: var(--ink-secondary);
+	flex-shrink: 0;
+}
+.app-tooltip-kbd[hidden] {
+	display: none;
+}
+@keyframes app-tooltip-in {
+	from {
+		opacity: 0;
+		transform: translateY(2px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.app-tooltip:popover-open {
+		animation: none;
+	}
+}

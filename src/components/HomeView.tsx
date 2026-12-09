@@ -253,7 +253,7 @@ export function HomeView(props: {
 												<div class="conn-card-top">
 													<span class="conn-card-name">
 														<Show when={conn.connected}>
-															<span class="status-dot" title="Active connection" />
+															<span class="status-dot" data-tip="Active connection" />
 														</Show>
 														<Show when={!conn.connected && conn.color}>
 															<span class="color-dot" style={`background:${COLOR_HEX[conn.color!]}`} />

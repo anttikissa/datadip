@@ -164,6 +164,12 @@ In Smart Value Lenses (`src/shared/lenses.ts`), never auto-detect
 Snowflake IDs collide with `1e18..2.2e18`), and never overwrite
 non-time `TEXT` columns as `epoch_ms` (e.g. 13-digit barcodes).
 
+Never use the native HTML `title` attribute in the web client (`src/`)
+or marketing site (`site/`). Where a tooltip is warranted (icon buttons,
+shortcut hints, FK provenance, truncated values, or dense cells), use
+`data-tip` and optional `data-tip-kbd` rendered by the shared
+`popover="manual"` tooltip in `src/lib/tooltip.ts`.
+
 ## Tests
 
 `./test` runs `bun check` beside `bun test --parallel`; run it for

@@ -596,7 +596,7 @@ export function ConnectionModal(props: {
 							<button
 								type="button"
 								class={['color-swatch none', { active: !color() }]}
-								title="None"
+								data-tip="None"
 								aria-label="No color"
 								onClick={() => setColor(undefined)}
 							>
@@ -608,7 +608,7 @@ export function ConnectionModal(props: {
 										type="button"
 										class={['color-swatch', { active: color() === opt.value }]}
 										style={`background:${opt.hex}`}
-										title={opt.label}
+										data-tip={opt.label}
 										aria-label={opt.label}
 										onClick={() => setColor(opt.value)}
 									/>

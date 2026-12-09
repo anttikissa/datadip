@@ -394,3 +394,17 @@ obvious.
     override/disable the format per column.
   - Never mutates underlying database values or breaks inline editing
     (editing still edits the raw stored integer/string).
+
+## Tooltips & Popovers
+
+- Custom app tooltip (`src/lib/tooltip.ts`, `.app-tooltip` in
+  `src/styles.css`): never use the browser's native `title` attribute
+  (slow delay, light-only OS styling that clashes with dark mode, and
+  invisible on touch). Use one delegated top-layer `popover="manual"`
+  tooltip (`role="tooltip"`) driven by `data-tip` and optional
+  `data-tip-kbd` shortcut badges, styled as a matching surface hairline
+  card (`--bg-surface`, `--border-strong`, `--shadow-pop`), opening
+  immediately on mouse hover and keyboard `:focus-visible`, clamping to
+  the viewport, and closing on scroll, `Escape`, or outside pointer
+  press. Add tooltips only where users want extra information or where a
+  control is unclear on first use.

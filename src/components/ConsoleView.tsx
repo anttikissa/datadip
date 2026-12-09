@@ -609,10 +609,7 @@ export function ConsoleView(props: {
 				</Show>
 
 				<Show when={props.connName}>
-					<span
-						class={['console-db-pill', { prod: props.isProduction }]}
-						title={`Connected database: ${props.connName}`}
-					>
+					<span class={['console-db-pill', { prod: props.isProduction }]}>
 						<Show when={props.isProduction}>
 							<IconAlert />
 						</Show>
@@ -627,12 +624,7 @@ export function ConsoleView(props: {
 				<Show
 					when={!running()}
 					fallback={
-						<button
-							type="button"
-							class="btn sm stop-btn"
-							title={`Cancel running query (${modKeyLabel('.')} or Ctrl+C)`}
-							onClick={() => void cancelCurrent()}
-						>
+						<button type="button" class="btn sm stop-btn" onClick={() => void cancelCurrent()}>
 							<span class="status-pulse" />
 							Stop ({elapsedText()})
 							<span class="kbd" style="border-color:rgba(255,255,255,0.35);background:transparent;color:inherit">
@@ -662,7 +654,7 @@ export function ConsoleView(props: {
 					</button>
 				</Show>
 
-				<button type="button" class="btn sm" title={`Format SQL (${modKeyLabel('F', true)})`} onClick={handleFormat}>
+				<button type="button" class="btn sm" onClick={handleFormat}>
 					Format
 					<span class="kbd">{modKeyLabel('F', true)}</span>
 				</button>
@@ -674,7 +666,7 @@ export function ConsoleView(props: {
 						type="button"
 						class={['btn sm', { 'active-toggle': props.splitOpen }]}
 						onClick={() => props.onToggleSplit?.()}
-						title="Open a second console side-by-side to run parallel queries"
+						data-tip="Open a second console side by side"
 					>
 						{props.splitOpen ? 'Unsplit' : 'Split Console'}
 					</button>
@@ -684,7 +676,6 @@ export function ConsoleView(props: {
 					<button
 						type="button"
 						class={['btn sm', { primary: showHistory() }]}
-						title={`Toggle Query History (${modKeyLabel('H', true)})`}
 						onClick={() => {
 							const next = !showHistory()
 							setShowHistory(next)
@@ -823,7 +814,6 @@ export function ConsoleView(props: {
 									<button
 										type="button"
 										class={['tab-btn', { active: resultView() === 'chart' }]}
-										title="Plot query results as a bar, line, or area chart"
 										onClick={() => setResultView('chart')}
 									>
 										<IconChart />
@@ -835,7 +825,7 @@ export function ConsoleView(props: {
 										type="button"
 										class={['btn sm', { 'active-toggle': lensesEnabled() }]}
 										aria-pressed={lensesEnabled() ? 'true' : 'false'}
-										title="Auto-decode Unix timestamps and time-bearing IDs (tid, UUIDv7, ULID)"
+										data-tip="Auto-decode timestamps and time-bearing IDs"
 										onClick={() => setLensesEnabled((v) => !v)}
 									>
 										<IconClock />
@@ -845,7 +835,7 @@ export function ConsoleView(props: {
 										type="button"
 										class={['btn sm', { 'active-toggle': freezeFirst() }]}
 										aria-pressed={freezeFirst() ? 'true' : 'false'}
-										title="Pin the first result column while scrolling horizontally"
+										data-tip="Pin the first column while scrolling horizontally"
 										onClick={() => setFreezeFirst((v) => !v)}
 									>
 										Freeze 1st
@@ -975,7 +965,7 @@ export function ConsoleView(props: {
 																						type="button"
 																						class="th-badge lens"
 																						style="margin-left:5px;cursor:pointer"
-																						title={`Lens: ${LENS_FORMAT_META[l().format as LensFormat].label}. Click to change or turn off.`}
+																						data-tip={`Lens: ${LENS_FORMAT_META[l().format as LensFormat].label}. Click to change or turn off.`}
 																						onClick={(e) => {
 																							e.stopPropagation()
 																							const rect = e.currentTarget.getBoundingClientRect()
@@ -995,7 +985,7 @@ export function ConsoleView(props: {
 																			</Show>
 																			<span
 																				class="col-resizer"
-																				title="Drag to resize · Double-click to auto-fit"
+																				data-tip="Drag to resize · Double-click to auto-fit"
 																				onMouseDown={(e) => startColResize(e, col)}
 																				onDblClick={(e) => autoFitColumn(e, col)}
 																			/>
@@ -1045,7 +1035,7 @@ export function ConsoleView(props: {
 																					data-r={rIdx()}
 																					data-c={cIdx()}
 																					style={colWidthStyle(col)}
-																					title={lensTitle()}
+																					data-tip={lensTitle()}
 																					class={{ 'cell-active': active() }}
 																					onClick={() => {
 																						setActiveCell({ row: rIdx(), col: cIdx() })

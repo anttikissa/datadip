@@ -242,7 +242,7 @@ export function VirtualFkModal(props: {
 											<div class="vfk-existing-actions">
 												<span
 													class={['tag', { virtual: fk.source === 'virtual', inferred: fk.source === 'inferred' }]}
-													title={fk.inferenceReason}
+													data-tip={fk.inferenceReason || undefined}
 												>
 													{fk.source === 'virtual'
 														? 'VIRTUAL'
@@ -275,7 +275,7 @@ export function VirtualFkModal(props: {
 														type="button"
 														class="icon-btn ghost"
 														style="width:24px;height:24px;color:var(--danger);align-self:center"
-														title="Remove virtual foreign key"
+														data-tip="Remove virtual foreign key"
 														aria-label={`Remove virtual FK to ${fk.toTable}.${fk.toColumn}`}
 														disabled={busy()}
 														onClick={() => void handleRemoveVirtual(fk)}

@@ -121,7 +121,7 @@ export function RowInspector(props: {
 														{(src) => (
 															<span
 																class={['tag', { virtual: src() === 'virtual', inferred: src() === 'inferred' }]}
-																title={rfk.inferenceReason}
+																data-tip={rfk.inferenceReason || undefined}
 															>
 																{src() === 'virtual' ? 'VIRTUAL' : rfk.inferenceKind === 'data' ? 'LEARNED' : 'AUTO'}
 															</span>
@@ -165,7 +165,7 @@ export function RowInspector(props: {
 																	'fk',
 																	{ virtual: f().source === 'virtual', inferred: f().source === 'inferred' },
 																]}
-																title={
+																data-tip={
 																	f().source === 'virtual'
 																		? `Virtual FK → ${f().toTable}.${f().toColumn}`
 																		: f().source === 'inferred'
@@ -184,11 +184,7 @@ export function RowInspector(props: {
 															type="button"
 															class="icon-btn ghost"
 															style="width:22px;height:22px"
-															title={
-																fk()
-																	? `Manage foreign key link for ${col.name}`
-																	: `Link ${col.name} as virtual foreign key`
-															}
+															data-tip={fk() ? `Manage foreign key for ${col.name}` : `Link ${col.name} as virtual FK`}
 															aria-label={`Configure foreign key for ${col.name}`}
 															onClick={() => props.onLinkColumn?.(col.name)}
 														>
@@ -250,7 +246,7 @@ export function RowInspector(props: {
 															type="button"
 															class="icon-btn ghost"
 															style="width:18px;height:18px;margin-left:auto"
-															title={`Copy ${d().utc} UTC`}
+															data-tip={`Copy ${d().utc} UTC`}
 															aria-label="Copy decoded timestamp"
 															onClick={async () => {
 																if (await copyToClipboard(`${d().utc} UTC`)) {
